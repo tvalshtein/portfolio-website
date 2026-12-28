@@ -1,0 +1,19 @@
+---
+title: "Selected Works"
+description: "Applied and academic projects in behavioral science by Timothy J. Valshtein."
+page-layout: full
+listing:
+  id: works
+  contents: "works/**/*.qmd"
+  template: works.ejs
+  sort: "order"
+  fields: [title, description, where, order]
+  field-types: { order: number }
+---
+
+::: {#works}
+:::
+
+## Publications
+
+{{< publications >}}

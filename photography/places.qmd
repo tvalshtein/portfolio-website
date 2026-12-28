@@ -1,0 +1,8 @@
+---
+title: "Places"
+subtitle: "Streets, storefronts and open country."
+description: "Photographs by Timothy J. Valshtein. Streets, storefronts and open country."
+page-layout: full
+---
+
+{{< gallery places >}}

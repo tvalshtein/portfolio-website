@@ -1,0 +1,26 @@
+---
+title: "Measuring the gray areas of romance"
+description: "A 13-item scale, validated across five studies, that predicts what people go on to do."
+where: "Psychological Assessment, 2022"
+order: 2
+---
+
+Bold courtship can read as charming or alarming, and research had few tools for the territory in between. With Peter Gollwitzer and Gabriele Oettingen, I built a self-report measure of how far someone intends to go in pursuing a romantic partner, regardless of whether the interest is returned.
+
+## What we did
+
+Five studies with 2,137 participants took the scale from a pool of candidate items to a 13-item measure.
+
+- We refined the items and explored the factor structure in one set of data, then confirmed it in another. The final structure has one general factor and three smaller ones.
+- Scores were stable when people retook the scale three and four weeks later.
+- The scale held strict measurement invariance across women and men, and across single and partnered people, so scores can be compared between those groups.
+
+## What we found
+
+Scores predicted presumptuous romantic behavior over the following month. They were also related to narcissism, entitlement and impulsivity. The measure gives researchers who study close relationships and partner violence a way to examine early behavior that may precede harm.
+
+## My part
+
+I led the conceptualization, data collection, analysis and writing.
+
+[Read the article](https://doi.org/10.1037/pas0001145) · [Free preprint](https://doi.org/10.31234/osf.io/8p3sz) · [Data, materials and code](https://osf.io/6wecp/)

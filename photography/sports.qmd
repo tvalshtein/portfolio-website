@@ -1,0 +1,8 @@
+---
+title: "Sports"
+subtitle: "College football, basketball and soccer from the sideline."
+description: "Photographs by Timothy J. Valshtein. College football, basketball and soccer from the sideline."
+page-layout: full
+---
+
+{{< gallery sports >}}

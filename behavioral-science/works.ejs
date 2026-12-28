@@ -1,0 +1,7 @@
+```{=html}
+<ul class="works list">
+<% for (const item of items) { %>
+<li><a href="<%- item.path %>"><strong><%= item.title %></strong><span><%= item.description %><span class="where"><%= item.where %></span></span></a></li>
+<% } %>
+</ul>
+```

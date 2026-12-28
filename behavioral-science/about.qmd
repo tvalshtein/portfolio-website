@@ -1,0 +1,37 @@
+---
+title: "About"
+description: "Timothy J. Valshtein, Ph.D., is a social psychologist and data scientist in New York."
+page-layout: full
+---
+
+::: {.bio}
+::: {}
+I'm a social psychologist who runs a data science team. I lead a group of four at Hive Science in New York, where we turn research on motivation and identity into measures and models that businesses can use.
+
+Theory comes first in how I work. A behavioral model can be coherent on paper and still be impossible to deploy, and I have spent much of my career in the space between those two things. That means defining a construct carefully, writing questions that capture it, checking that the scores hold up in new samples, and testing whether they predict what people go on to do.
+
+Before industry I was an Assistant Professor of Psychology at Yeshiva University and a College Fellow at Harvard, where I earned a Certificate of Teaching Excellence in each of my four semesters. My Ph.D. is from New York University, with a certificate in quantitative methods. I also spent a summer at Facebook, where I designed the first recurring quantitative survey of its recruiting teams.
+
+My academic research covers how people pursue goals and each other: self-regulation, romantic pursuit, and where persistence turns into harm. I've published 16 peer-reviewed articles. At Harvard I taught a course called Using Data for Justice, and that idea still shapes the work I look for.
+
+Outside of work I run marathons, cook, and argue for better public transit. I'm from New Jersey and have lived in New York for a decade. I've also worked as a photographer, covering sports for the press and showing prints in local galleries. [The photographs are here.](../photography/people.qmd)
+
+[Download my resume (PDF)](../resume/TJValshtein-Resume.pdf){.button}
+:::
+
+![Timothy J. Valshtein](../assets/headshot.jpg){fig-alt="Timothy Valshtein in a dark cardigan and checked shirt in front of a red abstract painting"}
+:::
+
+## What I do
+
+**Measurement.** Scale development and validation, factor models, item response theory, measurement invariance.
+
+**Causal and longitudinal analysis.** Randomized trials, propensity score matching, multilevel models, dyadic and diary data.
+
+**Prediction and pipelines.** Machine learning in R and Python, SQL, and automated analysis on AWS.
+
+**Survey research.** Study design, sampling, weighting, and deployment through Qualtrics, Alchemer, Prolific and CloudResearch.
+
+## Get in touch
+
+Email is best: [valshteint@gmail.com](mailto:valshteint@gmail.com).

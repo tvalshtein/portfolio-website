@@ -1,0 +1,18 @@
+---
+title: "Rethinking risk in intimate partner violence"
+description: "A model that treats partner violence as something that emerges from pressures on a couple."
+where: "Current Opinion in Psychology, 2026"
+order: 5
+---
+
+Intimate partner violence happens inside relationships, yet much of the research on it is disconnected from what relationship science knows. With Abriana Gresham, Chelsea Spencer and Jeffry Simpson, I worked on a framework that joins the two.
+
+## The model
+
+The Dyadic Socioecological Model describes *adverse relationship pressures*: forces acting on each person, on the couple, and on the systems around them that can come before violence. Partners influence one another, so the same pressure may be shared by both or fall mostly on one. The model asks how those pressures combine within a couple to raise or lower risk.
+
+## Where it leads
+
+The paper sets out a research agenda in seven areas, aimed at stronger theory and more effective prevention. It grew out of symposia we ran in 2024 at the International Association for Relationship Research and the Violence Prevention Research Conference.
+
+[Read the article (open access)](https://doi.org/10.1016/j.copsyc.2026.102272)

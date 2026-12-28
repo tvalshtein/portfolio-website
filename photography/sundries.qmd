@@ -1,0 +1,8 @@
+---
+title: "Sundries"
+subtitle: "Objects, plants, food and everything else."
+description: "Photographs by Timothy J. Valshtein. Objects, plants, food and everything else."
+page-layout: full
+---
+
+{{< gallery sundries >}}

@@ -1,0 +1,62 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "behavioral-science/**/*.qmd"
+    - "photography/*.qmd"
+  resources:
+    - "photos/**/*.jpg"
+    - "assets/*.jpg"
+    - "assets/*.js"
+    - "resume/*.pdf"
+    - "tools/simulate-demo-data.R"
+    - "behavioral-science/works/short-surveys/data.json"
+    - "behavioral-science/works/short-surveys/demo.js"
+
+website:
+  title: "Timothy J. Valshtein"
+  description: "Behavioral scientist, data scientist and photographer in New York."
+  site-url: "https://tvalshtein.github.io/portfolio-website/"   # change this if you connect a custom domain
+  image: assets/hero.jpg
+  open-graph: true
+  navbar:
+    search: false
+    left: []
+    right:
+      - text: "Behavioral Science"
+        menu:
+          - text: "About"
+            href: behavioral-science/about.qmd
+          - text: "Selected Works"
+            href: behavioral-science/selected-works.qmd
+      - text: "Photography"
+        menu:
+          - text: "People"
+            href: photography/people.qmd
+          - text: "Places"
+            href: photography/places.qmd
+          - text: "Sports"
+            href: photography/sports.qmd
+          - text: "Sundries"
+            href: photography/sundries.qmd
+      - text: "Resume"
+        href: resume/TJValshtein-Resume.pdf
+  page-footer:
+    border: false
+    left: "Photographs and text © Timothy J. Valshtein"
+    right: "[Email](mailto:valshteint@gmail.com) &nbsp; [ORCID](https://orcid.org/0000-0002-5523-239X)"
+
+shortcodes:
+  - tools/shortcodes.lua
+
+format:
+  html:
+    theme: assets/theme.scss
+    toc: false
+    anchor-sections: false
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Franklin:ital,wght@0,400;0,600;1,400&display=swap">

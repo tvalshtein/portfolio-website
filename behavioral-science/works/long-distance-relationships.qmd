@@ -1,0 +1,20 @@
+---
+title: "Is distance bad for a relationship?"
+description: "Matching long-distance and live-in couples across six waves of pandemic data."
+where: "Journal of Social and Personal Relationships, 2026"
+order: 4
+---
+
+Couples who live together and couples who live apart differ in many ways before you ever compare how they are doing. That makes a simple comparison misleading. In work I co-led with Ana DiGiovanni, we used a multinational dataset collected during COVID-19 to make the comparison fairer.
+
+## What we did
+
+The study was pre-registered. We used propensity score matching to compare similar people in long-distance and cohabiting relationships, then modeled change within each person over six waves (1,772 observations). The two outcomes were conflict and passion.
+
+## What we found
+
+We had predicted that more time together would help long-distance couples and strain couples who shared a home. The data disagreed. People in long-distance relationships reported less conflict and more passion on average, and more time together went with less conflict and more passion for both groups.
+
+The average hid real variation. Among people who completed at least three waves, about 19% showed a pattern that ran against the trend.
+
+[Read the article](https://doi.org/10.1177/02654075251371365) · [Free preprint](https://doi.org/10.31234/osf.io/8x6sa)

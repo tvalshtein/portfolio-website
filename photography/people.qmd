@@ -1,0 +1,8 @@
+---
+title: "People"
+subtitle: "Portraits and people met on the street."
+description: "Photographs by Timothy J. Valshtein. Portraits and people met on the street."
+page-layout: full
+---
+
+{{< gallery people >}}

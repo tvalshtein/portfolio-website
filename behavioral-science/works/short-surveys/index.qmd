@@ -1,0 +1,56 @@
+---
+title: "Short surveys that still predict behavior"
+description: "An interactive demo of a measurement problem I worked on at Hive Science, rebuilt with simulated data."
+where: "Hive Science, with a live demo"
+order: 1
+page-layout: full
+---
+
+Every extra question costs attention, so surveys need to be short. Cutting questions is easy. Knowing which ones to keep is hard, because the questions that hang together best are often different from the ones that predict what people do.
+
+At Hive Science I built a repeatable pipeline for developing and validating survey measures, including how items are chosen and how the result is checked. The demo below shows the central trade-off on a made-up problem.
+
+## Try it
+
+A fictional neighborhood **tool library** surveyed 1,600 people with 20 questions, then recorded who joined within a month. Choose how many questions to keep and what to favor.
+
+```{=html}
+<div class="demo" id="demo">
+  <div class="demo-controls">
+    <div><label for="d-k">Questions to keep: <output id="d-k-out">8</output></label><input id="d-k" type="range" min="4" max="14" value="8"><div class="demo-ends"><span>4</span><span>14</span></div></div>
+    <div><label for="d-w">What to favor</label><input id="d-w" type="range" min="0" max="10" value="6"><div class="demo-ends"><span>Consistency</span><span>Prediction</span></div></div>
+  </div>
+  <div class="demo-main">
+    <div aria-live="polite">
+      <div class="stat"><b id="d-alpha">–</b>Consistency<span>Cronbach’s alpha: how well the questions agree with each other. 1 is perfect.</span></div>
+      <div class="stat"><b id="d-auc">–</b>Prediction<span>AUC: the chance that a person who joined outscores one who did not. 0.5 is a coin flip.</span></div>
+      <p id="d-note" style="font-size:.92rem"></p>
+    </div>
+    <div>
+      <div class="demo-key"><span><i style="background:#b8122f"></i>Your survey</span><span><i style="background:#fff;border:2px solid #55575d"></i>Other settings, same length</span><span><i style="background:#c9c9c8"></i>Random picks</span></div>
+      <svg id="d-plot" viewBox="0 0 520 360" role="img" aria-label="Scatter plot of consistency against prediction for different ways of choosing questions. The same numbers are in the table below."></svg>
+      <p class="demo-tip" id="d-tip">Hover over a point for details.</p>
+    </div>
+  </div>
+  <div class="demo-items" id="d-items"></div>
+  <details><summary>See the plotted settings as a table</summary><table id="d-table"></table></details>
+</div>
+<noscript><p>The demo needs JavaScript. The text below explains what it shows.</p></noscript>
+<script src="demo.js" defer></script>
+```
+
+## What to notice
+
+Slide toward consistency and the survey fills with questions about liking the idea. They agree with one another closely, and they say less about who signs up. Slide toward prediction and it moves to questions about habits and practical obstacles, which are messier and more useful. In between, a mixed survey gives up a little of each. Pushing all the way to prediction seldom helps further with new people, because the last bit of gain was specific to the first sample.
+
+Both scores come from people the selection never saw. Half of the respondents are used to choose questions and the other half to grade the choice. Without that split, a survey can look better than it is, because it has been fitted to the quirks of one sample.
+
+## What the full version of this work involves
+
+- Working out how many distinct things a set of questions measures, and how those things relate.
+- Checking that the questions behave the same way across groups and contexts, so that scores can be compared.
+- Validating against real later behavior, and documenting each step so the process can be repeated for a new topic.
+
+## About the data
+
+Everything here is invented: the organization, the questions, the respondents and the results. You can read [the R script that simulates it](../../../tools/simulate-demo-data.R). The demo uses standard, published ideas from psychometrics. It contains no Hive Science data, questions, clients, findings or code.

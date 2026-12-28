@@ -1,0 +1,25 @@
+---
+title: "Getting people to bed on time"
+description: "Two randomized trials of a short self-regulation exercise for people who put off sleep."
+where: "Psychology & Health, 2020"
+order: 3
+---
+
+Most people know they should go to bed earlier. Bedtime procrastination is the habit of staying up later than intended for no good reason, and it is linked to worse sleep. With Gabriele Oettingen and Peter Gollwitzer, I tested whether a brief online exercise could help.
+
+## What we did
+
+The exercise is called mental contrasting with implementation intentions. You picture the outcome you want, then the obstacle in you that stands in the way, and then make an if-then plan for that obstacle.
+
+We randomly assigned undergraduates to the exercise or a control.
+
+| | Participants | Control group | Follow-up |
+|---|---|---|---|
+| Study 1 | 383 | A comparable motivation exercise | Three weeks |
+| Study 2 | 221 | Sleep hygiene information | One week |
+
+## What we found
+
+In both studies, people who did the exercise became more committed to reducing bedtime procrastination, and reported fewer minutes of it per night than the control group. The outcomes were self-reported and the participants were students, so the next question is how well the effect travels.
+
+[Read the article](https://doi.org/10.1080/08870446.2019.1652753)

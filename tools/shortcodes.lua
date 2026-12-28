@@ -1,0 +1,88 @@
+-- Two shortcodes, used in the .qmd pages:
+--   {{< gallery people >}}   every photo in photos/people/, ordered and described by photos/captions.csv
+--   {{< publications >}}     the list in behavioral-science/publications.yml
+
+local root = quarto.project.directory or "."
+
+local function read(path)
+  local f = assert(io.open(root .. "/" .. path, "rb"), "Cannot open " .. path)
+  local text = f:read("a"); f:close()
+  return text
+end
+
+local function esc(s)
+  return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
+end
+
+local function csv_cells(line)
+  local cells, cell, quoted, i = {}, "", false, 1
+  while i <= #line do
+    local c = line:sub(i, i)
+    if quoted then
+      if c == '"' and line:sub(i + 1, i + 1) == '"' then cell = cell .. '"'; i = i + 1
+      elseif c == '"' then quoted = false
+      else cell = cell .. c end
+    elseif c == '"' then quoted = true
+    elseif c == "," then cells[#cells + 1] = cell; cell = ""
+    else cell = cell .. c end
+    i = i + 1
+  end
+  cells[#cells + 1] = cell
+  return cells
+end
+
+local function gallery(args)
+  local cat = pandoc.utils.stringify(args[1])
+  local on_disk, names, text = {}, {}, {}
+  for _, f in ipairs(pandoc.system.list_directory(root .. "/photos/" .. cat)) do
+    if f:lower():match("%.jpg$") then on_disk[f] = true end
+  end
+  for line in read("photos/captions.csv"):gsub("^\239\187\191", ""):gmatch("[^\r\n]+") do
+    local r = csv_cells(line)
+    if r[1] == cat then
+      if on_disk[r[2]] then
+        names[#names + 1] = r[2]; text[r[2]] = r[3] or ""; on_disk[r[2]] = nil
+      else
+        quarto.log.warning("captions.csv lists " .. cat .. "/" .. r[2] .. ", but there is no such photo. Skipped.")
+      end
+    end
+  end
+  local rest = {}
+  for f in pairs(on_disk) do rest[#rest + 1] = f end
+  table.sort(rest)
+  for _, f in ipairs(rest) do names[#names + 1] = f end
+
+  local out = { '<div class="gallery">' }
+  for i, f in ipairs(names) do
+    if (text[f] or "") == "" then quarto.log.warning(cat .. "/" .. f .. " has no description in captions.csv.") end
+    local size = pandoc.image.size(read("photos/" .. cat .. "/thumbs/" .. f))
+    out[#out + 1] = string.format(
+      '<a class="photo" style="--r:%.4f" href="../photos/%s/%s"><img src="../photos/%s/thumbs/%s" width="%d" height="%d" alt="%s"%s></a>',
+      size.width / size.height, cat, f, cat, f, size.width, size.height, esc(text[f] or ""), i > 6 and ' loading="lazy"' or "")
+  end
+  out[#out + 1] = '</div>\n<script src="../assets/lightbox.js" defer></script>'
+  return pandoc.RawBlock("html", table.concat(out, "\n"))
+end
+
+local function publications()
+  local yml = read("behavioral-science/publications.yml"):gsub("\r", "")
+  local pubs = pandoc.read("---\npubs:\n" .. yml .. "\n---\n", "markdown").meta.pubs
+  local s = function(v) return v and esc(pandoc.utils.stringify(v)) or "" end
+  local function list(want_preprint)
+    local out = { '<ol class="pubs">' }
+    for _, p in ipairs(pubs) do
+      if (p.preprint == true) == want_preprint then
+        local authors = s(p.authors):gsub("Valshtein, T%.[ \u{a0}]J%.?", "<strong>%0</strong>", 1)
+        if not authors:find("<strong>", 1, true) then authors = authors:gsub("Valshtein, T%.?", "<strong>%0</strong>", 1) end
+        local details = p.details and (", " .. s(p.details)) or ""
+        out[#out + 1] = '<li><span class="pub-year">' .. s(p.year) .. '</span><div><a href="https://doi.org/' .. s(p.doi) .. '">'
+          .. s(p.title) .. "</a><p>" .. authors .. ". <em>" .. s(p.journal) .. "</em>" .. details .. ".</p></div></li>"
+      end
+    end
+    out[#out + 1] = "</ol>"
+    return table.concat(out, "\n")
+  end
+  return pandoc.RawBlock("html", list(false) .. "\n<h3>Preprints</h3>\n" .. list(true))
+end
+
+return { ["gallery"] = gallery, ["publications"] = publications }
