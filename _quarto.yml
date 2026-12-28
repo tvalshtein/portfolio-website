@@ -19,7 +19,7 @@ website:
   title: "TJVALSHTEIN"
   favicon: assets/icons/favicon.png
   description: "Behavioral scientist, data scientist and photographer in New York."
-  site-url: "https://tvalshtein.github.io/portfolio-website/"   # change this if you connect a custom domain
+  site-url: "https://www.tjvalshtein.com/"
   image: assets/hero.jpg
   open-graph: true
   navbar:
