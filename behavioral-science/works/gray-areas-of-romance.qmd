@@ -1,26 +1,68 @@
 ---
 title: "Measuring the gray areas of romance"
-description: "A 13-item scale, validated across five studies, that predicts what people go on to do."
+description: "A 13-item scale, validated across five studies, that you can take here."
 where: "Psychological Assessment, 2022"
 order: 2
+page-layout: full
 ---
 
-Bold courtship can read as charming or alarming, and research had few tools for the territory in between. With Peter Gollwitzer and Gabriele Oettingen, I built a self-report measure of how far someone intends to go in pursuing a romantic partner, regardless of whether the interest is returned.
+*I know she likes me; all I need to do is wait for the right moment.* Countless movies, songs and books celebrate the hero who refuses to give up. The same persistence, aimed at someone who doesn't want it, is frightening. Research had plenty to say about courtship and about stalking, and few tools for the territory in between.
 
-## What we did
+With [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/) and [Gabriele Oettingen](https://www.psych.nyu.edu/oettingen/), I built one. The presumptuous romantic intentions (PRI) scale asks how likely you would be to do 13 things to win someone's attention, from sending lots of gifts to going through their private things.
 
-Five studies with 2,137 participants took the scale from a pool of candidate items to a 13-item measure.
+## Take the scale
 
-- We refined the items and explored the factor structure in one set of data, then confirmed it in another. The final structure has one general factor and three smaller ones.
-- Scores were stable when people retook the scale three and four weeks later.
-- The scale held strict measurement invariance across women and men, and across single and partnered people, so scores can be compared between those groups.
+It takes about two minutes, and you get a scoring report at the end. A few questions mention sexual behavior.
+
+```{=html}
+<!-- To save answers to Google Drive, paste the web app address from tools/pri-responses.gs into data-endpoint. While it is empty, nothing is sent. -->
+<div class="demo panel" id="pri" data-endpoint="">
+  <noscript>The survey needs JavaScript.</noscript>
+</div>
+<script src="../../assets/works/pri.js" defer></script>
+```
+
+## How we built it
+
+We began with a checklist used to ask victims about unwanted pursuit and turned it around, so that it asks pursuers about their intentions. Five studies with 2,137 participants took that pool of 53 items down to 13. We refined the items in one half of the first sample and tested the structure in the other half, so the scale was never graded on the data that shaped it.
+
+What emerged is one general tendency, presumptuousness, with three flavors. The bars show how strongly each item goes with its own group (its factor loading, where 1 is the maximum).
+
+```{=html}
+<div class="demo panel">
+  <div class="bars">
+    <h4>Conspicuous: surprising or unexpected appearances</h4>
+    <span>Send them cards or letters without telling them</span><span class="v" style="--v:.83">.83</span>
+    <span>Send them lots of gifts</span><span class="v" style="--v:.69">.69</span>
+    <span>Surprise them by showing up unannounced</span><span class="v" style="--v:.68">.68</span>
+    <span>Show up before or after they get off work</span><span class="v" style="--v:.65">.65</span>
+    <span>Show up before/after their social activities</span><span class="v" style="--v:.54">.54</span>
+    <h4>Insecure: suspicion and fear of rejection</h4>
+    <span>Ask them about their relationships with other people</span><span class="v" style="--v:.76">.76</span>
+    <span>Watch them from a distance</span><span class="v" style="--v:.75">.75</span>
+    <span>Check up on them through mutual acquaintances/friends</span><span class="v" style="--v:.70">.70</span>
+    <span>Go through their private things</span><span class="v" style="--v:.42">.42</span>
+    <h4>Crude: sexual or vulgar behavior</h4>
+    <span>Send explicit images to them</span><span class="v" style="--v:.77">.77</span>
+    <span>Touch them in an intimate way</span><span class="v" style="--v:.60">.60</span>
+    <span>Describe sex acts to them</span><span class="v" style="--v:.60">.60</span>
+    <span>Use profanity and/or obscenities when talking to them</span><span class="v" style="--v:.57">.57</span>
+  </div>
+  <p class="fig-note">Exploratory factor analysis, Study 1 training sample. Redrawn from Table 2 of the article.</p>
+</div>
+```
 
 ## What we found
 
-Scores predicted presumptuous romantic behavior over the following month. They were also related to narcissism, entitlement and impulsivity. The measure gives researchers who study close relationships and partner violence a way to examine early behavior that may precede harm.
-
-## My part
+- **Intentions predict behavior.** Scores explained about 12% of the differences in what people reported doing over the following month, and about 14% once the three subscales were included.
+- **Comparisons are fair.** The scale works the same way for women and men, and for single and partnered people.
+- **Intentions move.** Scores three to four weeks apart correlated only moderately (.61 and .55). The scale describes where someone is now, and it shouldn't be read as a fixed trait.
+- **The company it keeps.** Higher scorers tended to be more extraverted and more committed to the pursuit. They also reported more entitlement, impulsivity and narcissism.
 
 I led the conceptualization, data collection, analysis and writing.
+
+## In the press
+
+Francine Russo interviewed me about this work for *Scientific American*: [Psychologists Struggle to Explain the Mind of the Stalker](https://www.scientificamerican.com/article/psychologists-struggle-to-explain-the-mind-of-the-stalker/) (July 2023).
 
 [Read the article](https://doi.org/10.1037/pas0001145) · [Free preprint](https://doi.org/10.31234/osf.io/8p3sz) · [Data, materials and code](https://osf.io/6wecp/)

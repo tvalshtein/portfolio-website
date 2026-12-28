@@ -1,6 +1,7 @@
--- Two shortcodes, used in the .qmd pages:
+-- Three shortcodes, used in the .qmd pages:
 --   {{< gallery people >}}   every photo in photos/people/, ordered and described by photos/captions.csv
 --   {{< publications >}}     the list in behavioral-science/publications.yml
+--   {{< social ../ >}}       the round link icons
 
 local root = quarto.project.directory or "."
 
@@ -85,4 +86,24 @@ local function publications()
   return pandoc.RawBlock("html", list(false) .. "\n<h3>Preprints</h3>\n" .. list(true))
 end
 
-return { ["gallery"] = gallery, ["publications"] = publications }
+-- {{< social ../ >}}: the row of round link icons. The argument is the path back to the site root.
+local function social(args)
+  local up = args[1] and pandoc.utils.stringify(args[1]) or ""
+  local icon = function(name) return '<i class="bi bi-' .. name .. '" aria-hidden="true"></i>' end
+  local links = {
+    { "Email", "mailto:valshteint@gmail.com", icon("envelope-fill") },
+    { "LinkedIn", "https://www.linkedin.com/in/timothy-valshtein-348185145/", icon("linkedin") },
+    { "Instagram", "https://www.instagram.com/tjvalshtein/", icon("instagram") },
+    { "Google Scholar", "https://scholar.google.com/citations?user=xlmflx0AAAAJ", '<img src="' .. up .. 'assets/icons/gscholar.png" alt="">' },
+    { "Open Science Framework (OSF)", "https://osf.io/m4f7s/", "OSF" },
+    { "GitHub", "https://github.com/tvalshtein", icon("github") },
+    { "ORCID", "https://orcid.org/0000-0002-5523-239X", "iD" },
+  }
+  local out = { '<ul class="social">' }
+  for _, l in ipairs(links) do
+    out[#out + 1] = string.format('<li><a href="%s" title="%s" aria-label="%s">%s</a></li>', l[2], l[1], l[1], l[3])
+  end
+  return pandoc.RawBlock("html", table.concat(out, "\n") .. "\n</ul>")
+end
+
+return { ["gallery"] = gallery, ["publications"] = publications, ["social"] = social }

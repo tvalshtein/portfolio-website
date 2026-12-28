@@ -1,15 +1,33 @@
 ---
 title: "Is distance bad for a relationship?"
-description: "Matching long-distance and live-in couples across six waves of pandemic data."
+description: "Making a fair comparison between long-distance and live-in couples."
 where: "Journal of Social and Personal Relationships, 2026"
-order: 4
+order: 5
+page-layout: full
 ---
 
 Couples who live together and couples who live apart differ in many ways before you ever compare how they are doing. That makes a simple comparison misleading. In work I co-led with Ana DiGiovanni, we used a multinational dataset collected during COVID-19 to make the comparison fairer.
 
-## What we did
+## Making it fair
 
 The study was pre-registered. We used propensity score matching to compare similar people in long-distance and cohabiting relationships, then modeled change within each person over six waves (1,772 observations). The two outcomes were conflict and passion.
+
+Here is the idea behind matching, with invented people and two traits. The study matched on a single score that combines many traits.
+
+```{=html}
+<div class="demo panel" id="match">
+  <div class="choices" role="group" aria-label="Who to compare"><button type="button" data-mode="all">Compare everyone</button><button type="button" data-mode="matched">Compare matched pairs</button></div>
+  <div class="demo-main" style="margin-top:0">
+    <div aria-live="polite" id="match-text"></div>
+    <div><p class="demo-key"><span><i style="background:#17687d"></i>Long-distance</span><span><i style="background:#fff;border:2px solid #55575d"></i>Living together</span></p>
+    <svg class="chart" viewBox="0 0 520 330" role="img" aria-label="Scatter plot of simulated people by age and relationship length"></svg></div>
+  </div>
+  <p class="fig-note">Simulated data, for illustration.</p>
+</div>
+<script src="../../assets/works/distance.js" defer></script>
+```
+
+Matching helps only with differences you measured. It narrows the gap between a survey and an experiment, and it doesn't close it.
 
 ## What we found
 
@@ -17,4 +35,9 @@ We had predicted that more time together would help long-distance couples and st
 
 The average hid real variation. Among people who completed at least three waves, about 19% showed a pattern that ran against the trend.
 
-[Read the article](https://doi.org/10.1177/02654075251371365) · [Free preprint](https://doi.org/10.31234/osf.io/8x6sa)
+```{=html}
+<div class="demo panel"><div id="waffle" role="img" aria-label="100 dots, 19 of them highlighted" style="display:grid;grid-template-columns:repeat(25,1fr);gap:4px;max-width:34rem"></div>
+<p class="fig-note">Of every 100 people, about 19 went against the trend.</p></div>
+```
+
+[Read the article](https://doi.org/10.1177/02654075251371365) · [Free preprint](https://doi.org/10.31234/osf.io/8x6sa) · [Project on OSF](https://osf.io/fpwn4/)

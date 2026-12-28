@@ -8,14 +8,16 @@ project:
   resources:
     - "photos/**/*.jpg"
     - "assets/*.jpg"
-    - "assets/*.js"
+    - "assets/**/*.js"
+    - "assets/**/*.png"
     - "resume/*.pdf"
     - "tools/simulate-demo-data.R"
     - "behavioral-science/works/short-surveys/data.json"
     - "behavioral-science/works/short-surveys/demo.js"
 
 website:
-  title: "Timothy J. Valshtein"
+  title: "TJVALSHTEIN"
+  favicon: assets/icons/favicon.png
   description: "Behavioral scientist, data scientist and photographer in New York."
   site-url: "https://tvalshtein.github.io/portfolio-website/"   # change this if you connect a custom domain
   image: assets/hero.jpg
@@ -32,6 +34,8 @@ website:
             href: behavioral-science/selected-works.qmd
       - text: "Photography"
         menu:
+          - text: "Overview"
+            href: photography/index.qmd
           - text: "People"
             href: photography/people.qmd
           - text: "Places"
@@ -45,7 +49,7 @@ website:
   page-footer:
     border: false
     left: "Photographs and text © Timothy J. Valshtein"
-    right: "[Email](mailto:valshteint@gmail.com) &nbsp; [ORCID](https://orcid.org/0000-0002-5523-239X)"
+    right: "[Email](mailto:valshteint@gmail.com) &nbsp; [LinkedIn](https://www.linkedin.com/in/timothy-valshtein-348185145/) &nbsp; [Instagram](https://www.instagram.com/tjvalshtein/) &nbsp; [Google Scholar](https://scholar.google.com/citations?user=xlmflx0AAAAJ) &nbsp; [OSF](https://osf.io/m4f7s/) &nbsp; [GitHub](https://github.com/tvalshtein) &nbsp; [ORCID](https://orcid.org/0000-0002-5523-239X)"
 
 shortcodes:
   - tools/shortcodes.lua

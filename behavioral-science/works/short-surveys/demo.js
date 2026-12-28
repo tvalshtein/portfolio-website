@@ -115,7 +115,7 @@
     s += `<text x="${(box.l + box.r) / 2}" y="${box.b + 40}" text-anchor="middle">Consistency (alpha)</text><text transform="translate(12 ${(box.t + box.b) / 2}) rotate(-90)" text-anchor="middle">Prediction (AUC)</text>`;
     for (const r of random) s += `<circle cx="${sx(r.x)}" cy="${sy(r.y)}" r="3" fill="#c9c9c8"/>`;
     path.forEach((p) => { s += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="5" fill="#fff" stroke="#55575d" stroke-width="2"/>`; });
-    s += `<circle cx="${sx(now.x)}" cy="${sy(now.y)}" r="9" fill="#b8122f" stroke="#fff" stroke-width="2"/>`;
+    s += `<circle cx="${sx(now.x)}" cy="${sy(now.y)}" r="9" fill="#17687d" stroke="#fff" stroke-width="2"/>`;
     path.forEach((p, i) => { s += `<circle data-i="${i}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="13" fill="transparent"/>`; });
     $("d-plot").innerHTML = s;
     $("d-plot").querySelectorAll("[data-i]").forEach((c) => {

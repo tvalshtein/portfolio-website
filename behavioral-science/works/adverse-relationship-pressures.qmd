@@ -1,18 +1,60 @@
 ---
 title: "Rethinking risk in intimate partner violence"
-description: "A model that treats partner violence as something that emerges from pressures on a couple."
+description: "A model of the pressures around a couple, to explore level by level."
 where: "Current Opinion in Psychology, 2026"
-order: 5
+order: 4
+page-layout: full
 ---
 
-Intimate partner violence happens inside relationships, yet much of the research on it is disconnected from what relationship science knows. With Abriana Gresham, Chelsea Spencer and Jeffry Simpson, I worked on a framework that joins the two.
+An estimated 40% of people in the United States experience intimate partner violence at some point in their lives. By definition it happens inside relationships, yet the research on it is often disconnected from what relationship science knows. Abriana Gresham and I, as shared first authors with Chelsea Spencer and Jeffry Simpson, propose a way to join the two.
 
 ## The model
 
-The Dyadic Socioecological Model describes *adverse relationship pressures*: forces acting on each person, on the couple, and on the systems around them that can come before violence. Partners influence one another, so the same pressure may be shared by both or fall mostly on one. The model asks how those pressures combine within a couple to raise or lower risk.
+We call the forces that come before violence *adverse relationship pressures*. They act on each partner, on the couple as a unit, and on the social systems around them. Earlier models tend to add up risk factors for one person. Ours starts from two people, each with a world of their own, who shape one another.
+
+```{=html}
+<figure class="paper-figure">
+  <img src="../../assets/figures/arp-model.png" width="1600" height="953" alt="Diagram. Two circles, partner A and partner B, sit inside an oval labeled Individuals and Dyad, with arrows cycling between them. Below, a widening triangle labeled Systems runs from proximal at the top to distal at the base, where it spans A's context, their shared context and B's context.">
+  <figcaption>The Dyadic Socioecological Model of Adverse Relationship Pressures. Figure 1 from Gresham, Valshtein, Spencer and Simpson (2026), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+</figure>
+```
+
+## One couple, four levels
+
+The paper follows a hypothetical couple, A and B. Choose a level to see what presses on them there.
+
+```{=html}
+<div class="demo panel" id="arp">
+  <div class="choices" role="group" aria-label="Level of the model"></div>
+  <div class="demo-main" style="margin-top:0">
+    <div aria-live="polite" id="arp-text"></div>
+    <svg class="chart model" viewBox="0 0 520 330" aria-hidden="true">
+      <path data-level="proximal" d="M190 165 L330 165 L385 235 L135 235 Z" fill="#ececeb" stroke="#17181b" stroke-width="1.5"/>
+      <path data-level="distal" d="M135 235 L385 235 L455 322 L65 322 Z" fill="#c3c5c7" stroke="#17181b" stroke-width="1.5"/>
+      <ellipse data-level="dyadic" cx="260" cy="98" rx="142" ry="90" fill="#fff" stroke="#17181b" stroke-width="1.5"/>
+      <g data-level="individual"><circle cx="212" cy="98" r="38" fill="#fff" stroke="#17181b" stroke-width="1.5"/><circle cx="308" cy="98" r="38" fill="#fff" stroke="#17181b" stroke-width="1.5"/></g>
+      <g pointer-events="none" text-anchor="middle"><text class="strong" x="212" y="103">A</text><text class="strong" x="308" y="103">B</text><text class="strong" x="260" y="36">Individuals</text><text class="strong" x="260" y="168">Dyad</text><text class="strong" x="260" y="216">Proximal systems</text><text class="strong" x="260" y="284">Distal systems</text></g>
+    </svg>
+  </div>
+</div>
+<script src="../../assets/works/arp.js" defer></script>
+```
+
+Change any one level and the picture changes with it. Better community resources, or a partner who learns to read threat differently, can shift the whole configuration. The same individual pressures might lead to violence in one couple and not in another.
 
 ## Where it leads
 
-The paper sets out a research agenda in seven areas, aimed at stronger theory and more effective prevention. It grew out of symposia we ran in 2024 at the International Association for Relationship Research and the Violence Prevention Research Conference.
+We set out a research agenda in seven areas, aimed at stronger theory and at prevention that starts earlier.
 
-[Read the article (open access)](https://doi.org/10.1016/j.copsyc.2026.102272)
+```{=html}
+<figure class="paper-figure">
+  <img src="../../assets/figures/arp-agenda.png" width="1800" height="1171" loading="lazy" alt="Mind map of the research agenda. Branches: definition of problem space; ethics and interventions; participants and recruitment; methodological strategies; role separability; integration and interactivity; and individual, proximal and distal factors.">
+  <figcaption>Thematic areas for future research. Figure 2 from the same article, CC BY 4.0.</figcaption>
+</figure>
+```
+
+I shared the conceptualization and writing, and made the figures. The work took shape through a panel at the 2024 International Association for Relationship Research conference.
+
+If you or someone you know needs support, the [National Domestic Violence Hotline](https://www.thehotline.org/) is free and confidential in the US at 1-800-799-7233.
+
+[Read the article (open access)](https://doi.org/10.1016/j.copsyc.2026.102272) · [Project on OSF](https://osf.io/br7f5/)

@@ -1,0 +1,22 @@
+---
+title: "Photography"
+description: "Photographs by Timothy J. Valshtein: places, people, sports and sundries."
+page-layout: full
+---
+
+```{=html}
+<div class="rooms">
+  <a href="places.html"><img src="../photos/places/thumbs/vscodl-593c3845131b861a2b000015.jpg" alt="" style="object-position:50% 45%">Places</a>
+  <a href="people.html"><img src="../photos/people/thumbs/portraits-21.jpg" alt="">People</a>
+  <a href="sports.html"><img src="../photos/sports/thumbs/sports-25.jpg" alt="">Sports</a>
+  <a href="sundries.html"><img src="../photos/sundries/thumbs/timothyvalshtein-7.jpg" alt="" style="object-position:85% 50%">Sundries</a>
+</div>
+```
+
+## About the photographs
+
+Though my love for photography probably predated my capability to express this interest verbally, at the age of twelve I got my first camera. But my penchant for crystallizing slivers of the everyday could not be satisfied by mere perfunctory hobbying, so I sought to make photography a meaningful part of my life.
+
+Photographers Elliott Erwitt, Vivian Maier, Robert Frank, Bill Eggleston, Saul Leiter, Henri Cartier-Bresson, and Stephen Shore shape my artistic vision. Insights from behavioral science and contemporary social issues inform my aesthetic intuitions; my work surrounds the question of how people negotiate vulnerability in a designed world that can often feel hostile, alien, or lonely. Though street photography is my most natural outlet, I love the challenge of a new scene to capture. From weddings to events to sports photography, I am interested in all forms of visual documentation. Ultimately, I hope that these photographs can capture the human condition in its rawest form, and I am enthused at the prospect of collaborating with all kinds of interesting folks.
+
+To work together, [email me](mailto:valshteint@gmail.com) or find me on [Instagram](https://www.instagram.com/tjvalshtein/).

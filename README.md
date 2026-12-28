@@ -12,7 +12,9 @@ Open this folder in Positron, open `index.qmd`, and click **Preview**. Pages ref
 |---|---|
 | Homepage | `index.qmd` |
 | About page | `behavioral-science/about.qmd` |
-| A project | its file in `behavioral-science/works/` |
+| A project | its file in `behavioral-science/works/`; its interactive part is in `assets/works/` |
+| Round link icons | `tools/shortcodes.lua` (the `social` list) |
+| Photography overview | `photography/index.qmd` |
 | Publications | `behavioral-science/publications.yml` |
 | Resume | `resume/resume.typ`, then run the command below |
 | Photo order and descriptions | `photos/captions.csv` (photos appear in the order listed) |
@@ -34,6 +36,10 @@ This resizes them, removes camera and location data, and adds rows to `photos/ca
 ```powershell
 quarto typst compile resume/resume.typ resume/TJValshtein-Resume.pdf
 ```
+
+## Save survey answers to Google Drive
+
+The PRI survey scores itself in the browser and sends nothing until you connect it. The four setup steps are at the top of `tools/pri-responses.gs`. Answers are saved only when a visitor says yes.
 
 ## Publish
 

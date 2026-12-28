@@ -1,20 +1,18 @@
 ---
 title: "About"
-description: "Timothy J. Valshtein, Ph.D., is a social psychologist and data scientist in New York."
+description: "Timothy J. Valshtein, PhD, is a behavioral scientist in New York."
 page-layout: full
 ---
 
 ::: {.bio}
 ::: {}
-I'm a social psychologist who runs a data science team. I lead a group of four at Hive Science in New York, where we turn research on motivation and identity into measures and models that businesses can use.
+I'm a social psychologist by training and a Senior Research Scientist at [Syndio](https://synd.io/), where I study how organizations make decisions about pay.
 
-Theory comes first in how I work. A behavioral model can be coherent on paper and still be impossible to deploy, and I have spent much of my career in the space between those two things. That means defining a construct carefully, writing questions that capture it, checking that the scores hold up in new samples, and testing whether they predict what people go on to do.
+Before that I led data science at Hive Science, building measures of motivation and testing whether they predicted what people went on to do. I came to industry from academia, as an Assistant Professor of Psychology in the Stern College for Women at Yeshiva University and, from 2021 to 2023, a College Fellow at Harvard University, where I also worked with Dr. [Jill Hooley](https://psychology.fas.harvard.edu/people/jill-m-hooley).
 
-Before industry I was an Assistant Professor of Psychology at Yeshiva University and a College Fellow at Harvard, where I earned a Certificate of Teaching Excellence in each of my four semesters. My Ph.D. is from New York University, with a certificate in quantitative methods. I also spent a summer at Facebook, where I designed the first recurring quantitative survey of its recruiting teams.
+I completed my doctoral work at New York University in 2021 with Dr. [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/) and Dr. [Gabriele Oettingen](https://www.psych.nyu.edu/oettingen/) in the Motivation Lab, and with Dr. [Pat Shrout](https://psych.nyu.edu/shrout/) in the Couples Lab. My MA is from Wake Forest University, where I worked with Dr. Catherine Seta and investigated regret as a self-regulatory system. My BA, in psychology with minors in Jewish Studies and Hebrew, is from Temple University.
 
-My academic research covers how people pursue goals and each other: self-regulation, romantic pursuit, and where persistence turns into harm. I've published 16 peer-reviewed articles. At Harvard I taught a course called Using Data for Justice, and that idea still shapes the work I look for.
-
-Outside of work I run marathons, cook, and argue for better public transit. I'm from New Jersey and have lived in New York for a decade. I've also worked as a photographer, covering sports for the press and showing prints in local galleries. [The photographs are here.](../photography/people.qmd)
+I live with my wife in Harlem. I also love to run marathons, catch the latest movie, dial in the perfect shot of espresso, try cooking a new recipe, and even sometimes shred on the slopes. I bleed Broadway blue and am a proud Temple Owl. I'm a freelance [photographer](../photography/index.qmd), too, and draw on experiences behind the lens to inform my research.
 
 [Download my resume (PDF)](../resume/TJValshtein-Resume.pdf){.button}
 :::
@@ -22,16 +20,35 @@ Outside of work I run marathons, cook, and argue for better public transit. I'm 
 ![Timothy J. Valshtein](../assets/headshot.jpg){fig-alt="Timothy Valshtein in a dark cardigan and checked shirt in front of a red abstract painting"}
 :::
 
-## What I do
+{{< social ../ >}}
 
-**Measurement.** Scale development and validation, factor models, item response theory, measurement invariance.
+## Research interests
 
-**Causal and longitudinal analysis.** Randomized trials, propensity score matching, multilevel models, dyadic and diary data.
+Humans often do things they ought not. Some people stay up too late; others believe that if they persist long enough, their romantic feelings will be reciprocated. My research lies at the intersection of self-regulation and close relationships. It seeks to better understand how individuals pursue and form romantic relationships, and how perturbations in that process may undergird problematic behavior, up to and including stalking and partner violence.
 
-**Prediction and pipelines.** Machine learning in R and Python, SQL, and automated analysis on AWS.
+I am just as interested in the methods: measurement, longitudinal data, survival analysis, case-control matching, and innovative ways to use data for justice-oriented research. The Jewish concept of *Tikkun Olam*, "world repair," is a guiding principle for all of it. Like Kurt Lewin, I believe psychology must solve problems.
 
-**Survey research.** Study design, sampling, weighting, and deployment through Qualtrics, Alchemer, Prolific and CloudResearch.
+## Teaching
+
+I think of teaching as a conversation: it needs engaging topics, shared goals, and room for students to learn with me, rather than from me. I have taught personality, social and forensic psychology, research methods, statistics, motivation, and close relationships. At Harvard I taught [Using Data for Justice](https://osf.io/x9wju/), and earned a Certificate of Teaching Excellence in each of four semesters.
+
+## The path so far
+
+```{=html}
+<ol class="career">
+  <li><div><strong>Temple University</strong><span>BA, Psychology, 2010–2014</span></div><div class="when"><i style="--s:2010.6;--e:2014.4"></i></div></li>
+  <li><div><strong>Wake Forest University</strong><span>MA, Psychology, 2014–2016</span></div><div class="when"><i style="--s:2014.6;--e:2016.4"></i></div></li>
+  <li><div><strong>New York University</strong><span>PhD, Psychology, 2016–2021</span></div><div class="when"><i style="--s:2016.6;--e:2021.4"></i></div></li>
+  <li><div><strong>Facebook</strong><span>UX Research Intern, summer 2019</span></div><div class="when industry"><i style="--s:2019.35;--e:2019.6"></i></div></li>
+  <li><div><strong>Harvard University</strong><span>College Fellow, 2021–2023</span></div><div class="when"><i style="--s:2021.5;--e:2023.6"></i></div></li>
+  <li><div><strong>Yeshiva University</strong><span>Assistant Professor, 2023–2024</span></div><div class="when"><i style="--s:2023.6;--e:2024.8"></i></div></li>
+  <li><div><strong>Hive Science</strong><span>Computational Social Scientist, then Director of Data Science, 2024–2026</span></div><div class="when industry"><i style="--s:2024.6;--e:2026.85"></i></div></li>
+  <li><div><strong>Syndio</strong><span>Senior Research Scientist, 2026–present</span></div><div class="when industry"><i style="--s:2026.85;--e:2027"></i></div></li>
+</ol>
+<div class="career-years" aria-hidden="true"><div></div><div><b style="--y:2010">2010</b><b style="--y:2015">2015</b><b style="--y:2020">2020</b><b style="--y:2025">2025</b></div></div>
+<p class="fig-note">Gray is academia and teal is industry.</p>
+```
 
 ## Get in touch
 
-Email is best: [valshteint@gmail.com](mailto:valshteint@gmail.com).
+For questions about [research projects](https://osf.io/m4f7s/), or requests for manuscripts in preparation and other materials, [email me](mailto:valshteint@gmail.com).

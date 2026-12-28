@@ -1,18 +1,56 @@
 ---
 title: "Short surveys that still predict behavior"
-description: "An interactive demo of a measurement problem I worked on at Hive Science, rebuilt with simulated data."
-where: "Hive Science, with a live demo"
+description: "Survey design as a search problem, with a live demo."
+where: "Hive Science, 2024–2026"
 order: 1
 page-layout: full
 ---
 
 Every extra question costs attention, so surveys need to be short. Cutting questions is easy. Knowing which ones to keep is hard, because the questions that hang together best are often different from the ones that predict what people do.
 
-At Hive Science I built a repeatable pipeline for developing and validating survey measures, including how items are chosen and how the result is checked. The demo below shows the central trade-off on a made-up problem.
+At Hive Science I led the work on this problem: a pipeline that develops short measures of motivation, checks them against what people later did, and can be run again for a new topic. It borrows as much from machine learning as from psychometrics.
 
-## Try it
+*Key details have been changed or left out to protect Hive Science's intellectual property.*
 
-A fictional neighborhood **tool library** surveyed 1,600 people with 20 questions, then recorded who joined within a month. Choose how many questions to keep and what to favor.
+## How this differs from the usual scale
+
+A traditional scale is judged mostly by its internal structure. That was my training, and it's how I built the [presumptuous romantic intentions scale](../gray-areas-of-romance.qmd). A measure that has to inform decisions has a second job, and that changes the method.
+
+```{=html}
+<table class="compare" data-quarto-disable-processing="true">
+  <thead><tr><td></td><th scope="col">Usual scale development</th><th scope="col">This work</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Goal</th><td data-l="Usual">Measure one idea cleanly</td><td data-l="Here">Measure it cleanly and predict later behavior</td></tr>
+    <tr><th scope="row">Choosing questions</th><td data-l="Usual">Drop weak items one at a time, by judgment</td><td data-l="Here">Score whole sets of questions and let algorithms search for the best one</td></tr>
+    <tr><th scope="row">Structure</th><td data-l="Usual">Confirm the model you expected</td><td data-l="Here">Make several plausible models compete</td></tr>
+    <tr><th scope="row">Proof</th><td data-l="Usual">Good fit in a new sample</td><td data-l="Here">Good fit, plus better prediction than a simple benchmark, in data no step has touched</td></tr>
+    <tr><th scope="row">Generality</th><td data-l="Usual">Often one topic or population</td><td data-l="Here">Tested across very different products and decisions</td></tr>
+  </tbody>
+</table>
+```
+
+## The pipeline
+
+```{=html}
+<ol class="steps">
+  <li><strong>Lock data away</strong>Set aside a holdout sample before looking at anything.</li>
+  <li><strong>Find the structure</strong>Work out how many distinct ideas the questions cover, using several methods that can disagree.</li>
+  <li><strong>Search</strong>Let algorithms look for short sets that measure well and predict well.</li>
+  <li><strong>Compare models</strong>Fit rival accounts of how the ideas relate, with cross-validation to catch overfitting.</li>
+  <li><strong>Test fairness</strong>Check that scores mean the same thing across contexts before comparing them.</li>
+  <li class="check"><strong>Open the holdout</strong>Grade the final measure once, against the benchmark.</li>
+</ol>
+```
+
+**Why search?** Picking 10 questions from 40 can be done in more than 800 million ways, and the best set isn't simply the 10 best questions, because good questions often repeat one another. Trying every set is hopeless. Methods such as genetic algorithms and simulated annealing explore the space efficiently: they propose a set, score it, keep what works and occasionally take a step backward to avoid getting stuck. Each candidate is scored on both jobs at once.
+
+**Why not trust the winner?** A search this flexible will happily find patterns in noise. So prediction is always scored on people the model hasn't seen, and I look for questions that keep being chosen when the method or the priorities change. One lucky run doesn't count for much.
+
+**Why compare structures?** The best-fitting model isn't always the most useful. Two models can fit almost equally well and still give different advice about whether to report one score or several, so I weigh fit alongside reliability, stability and what the scores are for.
+
+## Try the trade-off
+
+A fictional neighborhood **tool library** surveyed 1,600 people with 20 questions, then recorded who joined within a month. Choose how many questions to keep and what to favor. Your browser runs a small search each time you move a slider, building a set and then swapping questions for as long as that helps.
 
 ```{=html}
 <div class="demo" id="demo">
@@ -27,7 +65,7 @@ A fictional neighborhood **tool library** surveyed 1,600 people with 20 question
       <p id="d-note" style="font-size:.92rem"></p>
     </div>
     <div>
-      <div class="demo-key"><span><i style="background:#b8122f"></i>Your survey</span><span><i style="background:#fff;border:2px solid #55575d"></i>Other settings, same length</span><span><i style="background:#c9c9c8"></i>Random picks</span></div>
+      <div class="demo-key"><span><i style="background:#17687d"></i>Your survey</span><span><i style="background:#fff;border:2px solid #55575d"></i>Other settings, same length</span><span><i style="background:#c9c9c8"></i>Random picks</span></div>
       <svg id="d-plot" viewBox="0 0 520 360" role="img" aria-label="Scatter plot of consistency against prediction for different ways of choosing questions. The same numbers are in the table below."></svg>
       <p class="demo-tip" id="d-tip">Hover over a point for details.</p>
     </div>
@@ -43,14 +81,4 @@ A fictional neighborhood **tool library** surveyed 1,600 people with 20 question
 
 Slide toward consistency and the survey fills with questions about liking the idea. They agree with one another closely, and they say less about who signs up. Slide toward prediction and it moves to questions about habits and practical obstacles, which are messier and more useful. In between, a mixed survey gives up a little of each. Pushing all the way to prediction seldom helps further with new people, because the last bit of gain was specific to the first sample.
 
-Both scores come from people the selection never saw. Half of the respondents are used to choose questions and the other half to grade the choice. Without that split, a survey can look better than it is, because it has been fitted to the quirks of one sample.
-
-## What the full version of this work involves
-
-- Working out how many distinct things a set of questions measures, and how those things relate.
-- Checking that the questions behave the same way across groups and contexts, so that scores can be compared.
-- Validating against real later behavior, and documenting each step so the process can be repeated for a new topic.
-
-## About the data
-
-Everything here is invented: the organization, the questions, the respondents and the results. You can read [the R script that simulates it](../../../tools/simulate-demo-data.R). The demo uses standard, published ideas from psychometrics. It contains no Hive Science data, questions, clients, findings or code.
+Half of the respondents are used to choose questions and the other half to grade the choice. The demo's organization, questions and respondents are invented, and you can read [the R script that simulates them](../../../tools/simulate-demo-data.R).
