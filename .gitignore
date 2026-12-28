@@ -1,0 +1,7 @@
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+.Rhistory
+.RData
+.DS_Store
+/.claude/
