@@ -11,6 +11,8 @@ listing:
   field-types: { order: number }
 ---
 
+{{< tabs science works >}}
+
 ::: {#works}
 :::
 

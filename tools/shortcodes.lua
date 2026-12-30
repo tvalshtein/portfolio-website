@@ -1,7 +1,8 @@
--- Three shortcodes, used in the .qmd pages:
+-- Four shortcodes, used in the .qmd pages:
 --   {{< gallery people >}}   every photo in photos/people/, ordered and described by photos/captions.csv
 --   {{< publications >}}     the list in behavioral-science/publications.yml
 --   {{< social ../ >}}       the round link icons
+--   {{< tabs science about >}}   links between the pages of a section (science or photography)
 
 local root = quarto.project.directory or "."
 
@@ -75,6 +76,7 @@ local function publications()
       if (p.preprint == true) == want_preprint then
         local authors = s(p.authors):gsub("Valshtein, T%.[ \u{a0}]J%.?", "<strong>%0</strong>", 1)
         if not authors:find("<strong>", 1, true) then authors = authors:gsub("Valshtein, T%.?", "<strong>%0</strong>", 1) end
+        if p.shared == true then authors = authors:gsub("([^,]+, [^,]+),", "%1*,", 2) end
         local details = p.details and (", " .. s(p.details)) or ""
         out[#out + 1] = '<li><span class="pub-year">' .. s(p.year) .. '</span><div><a href="https://doi.org/' .. s(p.doi) .. '">'
           .. s(p.title) .. "</a><p>" .. authors .. ". <em>" .. s(p.journal) .. "</em>" .. details .. ".</p></div></li>"
@@ -83,7 +85,7 @@ local function publications()
     out[#out + 1] = "</ol>"
     return table.concat(out, "\n")
   end
-  return pandoc.RawBlock("html", list(false) .. "\n<h3>Preprints</h3>\n" .. list(true))
+  return pandoc.RawBlock("html", "<p class=\"fig-note\">* Shared first authorship</p>\n" .. list(false) .. "\n<h3>Preprints</h3>\n" .. list(true))
 end
 
 -- {{< social ../ >}}: the row of round link icons. The argument is the path back to the site root.
@@ -97,7 +99,6 @@ local function social(args)
     { "Google Scholar", "https://scholar.google.com/citations?user=xlmflx0AAAAJ", '<img src="' .. up .. 'assets/icons/gscholar.png" alt="">' },
     { "Open Science Framework (OSF)", "https://osf.io/m4f7s/", "OSF" },
     { "GitHub", "https://github.com/tvalshtein", icon("github") },
-    { "ORCID", "https://orcid.org/0000-0002-5523-239X", "iD" },
   }
   local out = { '<ul class="social">' }
   for _, l in ipairs(links) do
@@ -106,4 +107,20 @@ local function social(args)
   return pandoc.RawBlock("html", table.concat(out, "\n") .. "\n</ul>")
 end
 
-return { ["gallery"] = gallery, ["publications"] = publications, ["social"] = social }
+-- {{< tabs science works ../ >}}: links between the pages of a section, with the current one marked.
+-- The last argument is the path back to the section folder, for pages in subfolders.
+local SECTIONS = {
+  science = { { "about", "About", "about.html" }, { "works", "Selected Works", "selected-works.html" } },
+  photography = { { "overview", "Overview", "index.html" }, { "places", "Places", "places.html" }, { "people", "People", "people.html" },
+    { "sports", "Sports", "sports.html" }, { "sundries", "Sundries", "sundries.html" } },
+}
+local function tabs(args)
+  local arg = function(i) return args[i] and pandoc.utils.stringify(args[i]) or "" end
+  local out = { '<nav class="tabs" aria-label="In this section">' }
+  for _, t in ipairs(SECTIONS[arg(1)]) do
+    out[#out + 1] = string.format('<a href="%s%s"%s>%s</a>', arg(3), t[3], t[1] == arg(2) and ' aria-current="true"' or "", t[2])
+  end
+  return pandoc.RawBlock("html", table.concat(out, "\n") .. "\n</nav>")
+end
+
+return { ["gallery"] = gallery, ["publications"] = publications, ["social"] = social, ["tabs"] = tabs }

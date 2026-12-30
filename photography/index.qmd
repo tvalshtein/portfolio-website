@@ -4,6 +4,8 @@ description: "Photographs by Timothy J. Valshtein: places, people, sports and su
 page-layout: full
 ---
 
+{{< tabs photography overview >}}
+
 ```{=html}
 <div class="rooms">
   <a href="places.html"><img src="../photos/places/thumbs/vscodl-593c3845131b861a2b000015.jpg" alt="" style="object-position:50% 45%">Places</a>

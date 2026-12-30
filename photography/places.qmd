@@ -5,4 +5,6 @@ description: "Photographs by Timothy J. Valshtein. Streets, storefronts and open
 page-layout: full
 ---
 
+{{< tabs photography places >}}
+
 {{< gallery places >}}

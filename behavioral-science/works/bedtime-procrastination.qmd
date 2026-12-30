@@ -1,61 +1,70 @@
 ---
 title: "Getting people to bed on time"
-description: "Two randomized trials of a short online exercise, which you can try."
+description: "Two randomized trials of MCII, also known as WOOP, a self-regulation strategy you can try."
 where: "Psychology & Health, 2020"
-order: 3
+order: 5
 page-layout: full
 ---
 
-It's just one more episode. *I've just gotta watch.* Bedtime procrastination is the habit of staying up later than you meant to for no good reason, and it is linked to worse sleep. With [Gabriele Oettingen](https://www.psych.nyu.edu/oettingen/) and [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/), I tested whether a brief online exercise could help.
+{{< tabs science works ../ >}}
 
-The exercise is called mental contrasting with implementation intentions (MCII). You picture the outcome you want, then the obstacle *in you* that stands in the way, and then you make an if-then plan for that obstacle.
+::: {.source}
+[*Psychology & Health*, 2020](https://doi.org/10.1080/08870446.2019.1652753)
+:::
+
+It's just one more episode. *I've just gotta watch.* Bedtime procrastination means delaying going to bed for no legitimate reason, and it is associated with worse sleep. With [Gabriele Oettingen](https://www.psych.nyu.edu/oettingen/) and [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/), I tested whether a brief online self-regulatory intervention could reduce it.
+
+The intervention is **mental contrasting with implementation intentions (MCII)**, better known as **WOOP: Wish, Outcome, Obstacle, Plan**. It joins two self-regulation strategies:
+
+- **Mental contrasting** (wish, outcome, obstacle). You name an important wish, imagine the best outcome of fulfilling it, and then imagine the inner obstacle that stands in the way. The order matters: the future first, then the obstacle.
+- **Implementation intentions** (plan). You form an if-then plan that links the obstacle to what you will do to overcome it.
+
+MCII doesn't tell anyone what their problem is or how to fix it. People stay up too late for many different reasons, so each person supplies their own wish, obstacle and plan.
 
 ## Try it
 
 ```{=html}
 <div class="demo panel" id="plan">
   <div class="plan">
-    <label>My wish about getting to bed on time<input name="wish" autocomplete="off" placeholder="e.g. be in bed by 11 on weeknights"></label>
-    <label>The best thing that would come of it<input name="outcome" autocomplete="off" placeholder="e.g. waking up with some energy"></label>
-    <label>What in me gets in the way, and when?<input name="obstacle" autocomplete="off" placeholder="e.g. I’m on the couch and want one more episode"></label>
-    <label>What I can do to overcome it<input name="action" autocomplete="off" placeholder="e.g. turn off the TV and brush my teeth"></label>
+    <label><span><strong>Wish.</strong> A feasible wish about getting to bed on time</span><input name="wish" autocomplete="off" placeholder="e.g. be in bed by 11 on weeknights"></label>
+    <label><span><strong>Outcome.</strong> The best outcome of fulfilling that wish. Take a moment to imagine it.</span><input name="outcome" autocomplete="off" placeholder="e.g. waking up with some energy"></label>
+    <label><span><strong>Obstacle.</strong> What in me stands in the way, and when and where will it come up next? Imagine that, too.</span><input name="obstacle" autocomplete="off" placeholder="e.g. I’m on the couch and want one more episode"></label>
+    <label><span><strong>Plan.</strong> What I can do to overcome the obstacle</span><input name="action" autocomplete="off" placeholder="e.g. turn off the TV and brush my teeth"></label>
   </div>
   <p class="plan-out" aria-live="polite"></p>
-  <p class="fig-note">A shortened version of the study exercise. What you type stays in your browser.</p>
+  <p class="fig-note">A shortened version of the MCII exercise from the studies. What you type stays in your browser.</p>
 </div>
 <script src="../../assets/works/bedtime.js" defer></script>
 ```
 
 ## What we did
 
-Both studies randomly assigned undergraduates who wanted to stop staying up too late.
+Both studies randomly assigned undergraduates to learn MCII or to a control condition. Everyone first read the same information about the importance of sleep.
 
-| | Analyzed | The exercise was compared with | Follow-up |
+| | Analyzed | MCII was compared with | Follow-up |
 |---|---|---|---|
-| Study 1 | 383 | Positive thinking, matched step for step but without the obstacle or plan | Three weeks |
-| Study 2 | 178 with complete diaries | Twelve sleep hygiene tips | A daily diary for one week |
+| Study 1 | 383 | Positive thinking, nearly identical to MCII, but with a second positive outcome in place of the obstacle, and no plan for overcoming one | Three weeks |
+| Study 2 | 178 with complete diaries | Sleep hygiene: twelve tips for better sleep | A daily diary for one week |
 
-To measure procrastination, we asked for each night's intended and actual bedtimes. The gap between them is the outcome, in minutes.
+We measured bedtime procrastination as the discrepancy between each night's intended and actual bedtime, in minutes.
 
 ## What we found
 
 ```{=html}
 <div class="demo panel">
-  <p class="demo-key"><span><i style="background:#17687d"></i>The exercise (MCII)</span><span><i style="background:#77797e"></i>Positive thinking</span></p>
+  <p class="demo-key"><span><i style="background:var(--lake)"></i>MCII (WOOP)</span><span><i style="background:var(--soft)"></i>Positive thinking</span></p>
   <div class="two">
-    <div><p class="fig-title">Minutes past intended bedtime, per night</p><svg class="chart" id="minutes" viewBox="0 0 440 300" role="img" aria-label="Study 1. Minutes past intended bedtime fell from 97 to 63 with the exercise, and from 104 to 91 with positive thinking."></svg></div>
-    <div><p class="fig-title">Commitment to getting to bed on time</p><svg class="chart" id="commitment" viewBox="0 0 440 300" role="img" aria-label="Study 1. Commitment went from 3.55 to 4.18 to 3.84 with the exercise, and from 3.52 to 3.99 to 3.49 with positive thinking."></svg></div>
+    <div><p class="fig-title">Minutes past intended bedtime, per night</p><svg class="chart" id="minutes" viewBox="0 0 440 300" role="img" aria-label="Study 1. Minutes past intended bedtime fell from 97 to 63 with MCII, and from 104 to 91 with positive thinking."></svg></div>
+    <div><p class="fig-title">Commitment to reducing bedtime procrastination</p><svg class="chart" id="commitment" viewBox="0 0 440 300" role="img" aria-label="Study 1. Commitment went from 3.55 to 4.18 to 3.84 with MCII, and from 3.52 to 3.99 to 3.49 with positive thinking."></svg></div>
   </div>
   <p class="fig-note">Study 1. Bars are standard errors. Commitment was rated from 1 to 7, and its axis is cropped. Redrawn from Figures 2 and 3 of the article.</p>
 </div>
 ```
 
-Three weeks later, the gap had shrunk by about 33 minutes a night for people who did the exercise, and by about 13 for people who practiced positive thinking. Study 2 pointed the same way against standard sleep advice: an estimated 38 fewer minutes a night (95% CI 16 to 60).
+MCII increased people's commitment to reducing bedtime procrastination. Three weeks later, bedtime procrastination had dropped by about 33 minutes a night with MCII and by about 13 with positive thinking. Study 2 pointed the same way against sleep hygiene: an estimated 38 fewer minutes a night (95% CI 16 to 60).
 
 ## The twist
 
-People didn't sleep more. Much of the improvement came from setting a bedtime they could keep, instead of getting to bed earlier. Our participants already slept close to eight hours, so that may have been the more sensible fix, but it is a different one from what we expected. The benefit also didn't show up on a standard questionnaire about bedtime procrastination, which asks people for a general impression instead of nightly times.
+People didn't sleep more. Most of the reduction came from revising the intended bedtime to one they could keep, instead of getting to bed earlier. Our participants already slept close to eight hours, so that may have been the more sensible fix, but it is a different one from what we expected. The benefit also didn't show up on a standard questionnaire about bedtime procrastination, which asks people for a general impression instead of nightly times.
 
 Everything here was self-reported by students. The next tests should use objective sleep tracking, and people whose mornings aren't negotiable.
-
-[Read the article](https://doi.org/10.1080/08870446.2019.1652753)

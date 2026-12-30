@@ -1,43 +1,87 @@
 ---
-title: "Is distance bad for a relationship?"
-description: "Making a fair comparison between long-distance and live-in couples."
+title: "Long-distance and cohabitating couples"
+description: "Is distance bad for a relationship? A fairer comparison, using data from the COVID-19 pandemic."
 where: "Journal of Social and Personal Relationships, 2026"
-order: 5
+order: 4
 page-layout: full
 ---
 
-Couples who live together and couples who live apart differ in many ways before you ever compare how they are doing. That makes a simple comparison misleading. In work I co-led with Ana DiGiovanni, we used a multinational dataset collected during COVID-19 to make the comparison fairer.
+{{< tabs science works ../ >}}
+
+::: {.source}
+[*Journal of Social and Personal Relationships*, 2026](https://doi.org/10.1177/02654075251371365) · [Project on OSF](https://osf.io/fpwn4/)
+:::
+
+Is distance bad for a relationship? Cohabitating and long-distance couples differ in many ways before you ever compare how they are doing. That makes a simple comparison misleading. In work I co-led with Ana DiGiovanni, we used a multinational dataset collected during COVID-19 to make the comparison fairer.
 
 ## Making it fair
 
-The study was pre-registered. We used propensity score matching to compare similar people in long-distance and cohabiting relationships, then modeled change within each person over six waves (1,772 observations). The two outcomes were conflict and passion.
+The study was pre-registered. We used propensity score matching to pair each long-distance participant with a similar cohabitating one, which left 946 people and 1,772 observations over six waves. The groups were balanced on gender, sexual orientation, education, socioeconomic status, financial strain, health insurance, country, language and how many waves people finished. We could not balance them on age, relationship length, relationship status or ethnicity, and the paper discusses what that means.
 
-Here is the idea behind matching, with invented people and two traits. The study matched on a single score that combines many traits.
+Here is the idea behind matching, with invented people and two traits. The study matched on a single score that combines all of the traits it balanced.
 
 ```{=html}
 <div class="demo panel" id="match">
   <div class="choices" role="group" aria-label="Who to compare"><button type="button" data-mode="all">Compare everyone</button><button type="button" data-mode="matched">Compare matched pairs</button></div>
   <div class="demo-main" style="margin-top:0">
     <div aria-live="polite" id="match-text"></div>
-    <div><p class="demo-key"><span><i style="background:#17687d"></i>Long-distance</span><span><i style="background:#fff;border:2px solid #55575d"></i>Living together</span></p>
-    <svg class="chart" viewBox="0 0 520 330" role="img" aria-label="Scatter plot of simulated people by age and relationship length"></svg></div>
+    <div><p class="demo-key"><span><i style="background:var(--lake)"></i>Long-distance</span><span><i style="border:2px solid var(--ink)"></i>Cohabitating</span></p>
+    <svg class="chart" viewBox="0 0 520 330" role="img" aria-label="Scatter plot of simulated people by years of schooling and financial strain"></svg></div>
   </div>
-  <p class="fig-note">Simulated data, for illustration.</p>
+  <p class="fig-note"><strong>How to read it.</strong> Each dot is one person: blue dots are long-distance and white circles are cohabitating. After matching, a line joins the two people in a pair. The shorter the line, the more alike they are. If nobody similar enough is left, a person goes unmatched and fades out. Simulated data, for illustration.</p>
 </div>
 <script src="../../assets/works/distance.js" defer></script>
 ```
 
 Matching helps only with differences you measured. It narrows the gap between a survey and an experiment, and it doesn't close it.
 
-## What we found
+## What we found on average
 
-We had predicted that more time together would help long-distance couples and strain couples who shared a home. The data disagreed. People in long-distance relationships reported less conflict and more passion on average, and more time together went with less conflict and more passion for both groups.
-
-The average hid real variation. Among people who completed at least three waves, about 19% showed a pattern that ran against the trend.
+We had predicted that more time together would help long-distance couples and strain cohabitating couples. The data disagreed. These are the model's fixed effects, which describe the typical person:
 
 ```{=html}
-<div class="demo panel"><div id="waffle" role="img" aria-label="100 dots, 19 of them highlighted" style="display:grid;grid-template-columns:repeat(25,1fr);gap:4px;max-width:34rem"></div>
-<p class="fig-note">Of every 100 people, about 19 went against the trend.</p></div>
+<div class="demo panel">
+  <p class="fig-title">Average effects on conflict and passion</p>
+  <svg id="het-fixed" class="chart het" viewBox="0 0 690 220" role="img" aria-label="Being long-distance goes with 0.47 points less conflict and 1.04 points more passion. Spending more time together than usual goes with 0.07 points less conflict and 0.07 points more passion."></svg>
+  <p class="fig-note">Dots are estimates and lines are 95% credible intervals. “More time than usual” is the effect of each extra point of time together, compared with that person’s own average.</p>
+</div>
 ```
 
-[Read the article](https://doi.org/10.1177/02654075251371365) · [Free preprint](https://doi.org/10.31234/osf.io/8x6sa) · [Project on OSF](https://osf.io/fpwn4/)
+**Long-distance couples were doing well.** They reported less conflict and more passion than cohabitating couples.
+
+**Time together helped a little.** In waves when people spent more time with their partner than was usual for them, they reported slightly less conflict and slightly more passion. The effect was similar for both kinds of couples. Because each person is compared with themself, it can't be explained by stable differences between people.
+
+## But not for everyone
+
+An average can hide a lot. Our model gave each person their own slope: how much *their* conflict and passion moved when they spent more time together. This is heterogeneity, and it is a result in its own right. If everyone were average, each chart below would be a single tall bar at the dashed line.
+
+```{=html}
+<div class="demo panel">
+  <div class="two">
+    <div><p class="fig-title">Time together and conflict</p><svg id="het-conflict" class="chart het" viewBox="0 0 420 250" role="img" aria-label="Histogram of 221 personal conflict slopes, centered just below zero. 95 percent fall between -0.21 and +0.02."></svg></div>
+    <div><p class="fig-title">Time together and passion</p><svg id="het-passion" class="chart het" viewBox="0 0 420 250" role="img" aria-label="Histogram of 221 personal passion slopes, centered just above zero. 95 percent fall between -0.03 and +0.21."></svg></div>
+  </div>
+  <p class="fig-note">The 221 people who completed at least three waves. About 11% reported more conflict when they spent more time together, and about 11% reported less passion.</p>
+</div>
+```
+
+Put the two slopes together and each person becomes one dot. Point at a quadrant to read it, or tap it to keep it open.
+
+```{=html}
+<div class="demo panel">
+  <div class="demo-main" style="margin-top:0">
+    <div aria-live="polite" id="het-text"></div>
+    <div>
+      <p class="demo-key"><span><i style="background:var(--lake)"></i>Long-distance</span><span><i style="border:2px solid var(--ink)"></i>Cohabitating</span><span>◆ Average</span></p>
+      <p class="fig-note" style="margin:0 0 .3rem">↑ More passion with more time together</p>
+      <svg id="het-plot" class="chart het" viewBox="0 0 530 530" role="group" aria-label="Scatter plot of 221 people by conflict slope and passion slope, with a 95 percent ellipse. Most are in the quadrant with less conflict and more passion."></svg>
+    </div>
+  </div>
+  <p class="fig-note">Redrawn from Figure 2 of the paper. Dot positions were read from the published figure.</p>
+</div>
+<script src="../../assets/works/heterogeneity.js" defer></script>
+```
+
+**What the ellipse means.** It shows where the model expects 95% of people in the wider population to fall, not only the ones we surveyed. It is centered on the average and crosses into all four quadrants, so some people should be expected to go against the trend. The dots sit well inside it because each person gave us only a few waves of data. The model is cautious with that little information and pulls each person's estimate toward the average.
+
+About one person in five did not fit the average pattern. We had expected relationship type to explain who, and it didn't. That leaves an open question about what does.

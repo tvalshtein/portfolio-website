@@ -1,15 +1,17 @@
-# Add a paper by copying a block. Newest first. Titles, volumes and pages checked against Crossref, December 2026.
+# Add a paper by copying a block. Newest first. "shared: true" marks the first two authors as shared first authors. Titles, volumes and pages checked against Crossref, December 2026.
 - year: 2026
   authors: "Gresham, A. M., Valshtein, T. J., Spencer, C. M., & Simpson, J. A"
   title: "Rethinking intimate partner violence risk: A Dyadic Socioecological Model of Adverse Relationship Pressures"
   journal: "Current Opinion in Psychology"
   details: "69, 102272"
+  shared: true
   doi: "10.1016/j.copsyc.2026.102272"
 - year: 2026
   authors: "DiGiovanni, A. M., Valshtein, T. J., Harris, A., Zoppolat, G., Balzarini, R., & Slatcher, R. B"
   title: "Investigating the social benefits of long-distance romantic relationships during the COVID-19 pandemic"
   journal: "Journal of Social and Personal Relationships"
-  details: "43(2), 636–663. Shared first authorship"
+  details: "43(2), 636–663"
+  shared: true
   doi: "10.1177/02654075251371365"
 - year: 2025
   authors: "Wittleder, S., Bhoopsingh, B., Gollwitzer, P. M., Jay, M., Mutter, E., Valshtein, T., Angelotti, G., & Oettingen, G"

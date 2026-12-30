@@ -5,4 +5,6 @@ description: "Photographs by Timothy J. Valshtein. Portraits and people met on t
 page-layout: full
 ---
 
+{{< tabs photography people >}}
+
 {{< gallery people >}}

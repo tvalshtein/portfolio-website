@@ -2,7 +2,6 @@
 // Items, order and response labels follow Study 5 of Valshtein, Gollwitzer & Oettingen (2022).
 (() => {
   const root = document.getElementById("pri");
-  const endpoint = root.dataset.endpoint.trim();
   const LABELS = ["Extremely unlikely", "Moderately unlikely", "Slightly unlikely", "Neither likely nor unlikely", "Slightly likely", "Moderately likely", "Extremely likely"];
   const ITEMS = [ // [text, facet]
     ["Show up before or after they get off work", 0], ["Send explicit images to them", 2],
@@ -24,9 +23,7 @@
   }
 
   function intro() {
-    root.innerHTML = `<p>${endpoint
-      ? "You can choose at the end whether to save your answers. No name, email or other identifying detail is asked for."
-      : "Your answers stay in this browser. Nothing is sent or saved."}</p>
+    root.innerHTML = `<p>Your answers stay in this browser. Nothing is sent or saved.</p>
       <button class="button" type="button" id="pri-start">I’m 18 or older. Start</button>`;
     root.querySelector("#pri-start").onclick = survey;
   }
@@ -38,9 +35,6 @@
       ${ITEMS.map(([text], i) => `<fieldset><legend>${text}</legend><div class="scale">${LABELS.map((l, v) =>
         `<label title="${l}"><input type="radio" name="q${i}" value="${v + 1}" aria-label="${v + 1}, ${l}">${v + 1}</label>`).join("")}</div>
         <div class="ends" aria-hidden="true"><span>Extremely unlikely</span><span>Extremely likely</span></div></fieldset>`).join("")}
-      ${endpoint ? `<fieldset class="consent"><legend>May I keep your anonymous answers?</legend><div style="clear:both">
-        <label><input type="radio" name="keep" value="yes"> Yes. Save my 13 answers and today’s date to Timothy’s private spreadsheet.</label>
-        <label><input type="radio" name="keep" value="no"> No. Just show me my report.</label></div></fieldset>` : ""}
       <p class="survey-error" role="alert"></p>
       <button class="button">See my report</button></form>`;
     const form = root.querySelector("form");
@@ -58,7 +52,7 @@
         return;
       }
       const answers = ITEMS.map((_, i) => +form.elements[`q${i}`].value);
-      report(answers, endpoint && form.elements.keep.value === "yes");
+      report(answers);
     };
   }
 
@@ -69,15 +63,15 @@
     const below = pts.filter((v) => v <= score).map((v) => `${x(v).toFixed(1)},${y(v).toFixed(1)}`);
     const anchor = score > 5.8 ? "end" : score < 2 ? "start" : "middle";
     return `<svg class="chart" viewBox="0 0 520 172" role="img" aria-label="Your score of ${score.toFixed(1)} on the spread of scores in the study sample, which averaged ${M}">
-      <polygon points="${x(1)},${B} ${below.join(" ")} ${x(score)},${y(score)} ${x(score)},${B}" fill="#d3e5e9"/>
-      <polyline points="${line.join(" ")}" fill="none" stroke="#8a8d91" stroke-width="2"/>
-      <line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#a9aaad"/>
-      <line x1="${x(score)}" x2="${x(score)}" y1="${T - 6}" y2="${B}" stroke="#17687d" stroke-width="3"/>
+      <polygon points="${x(1)},${B} ${below.join(" ")} ${x(score)},${y(score)} ${x(score)},${B}" fill="var(--lake-dim)"/>
+      <polyline points="${line.join(" ")}" fill="none" stroke="var(--edge)" stroke-width="2"/>
+      <line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="var(--edge)"/>
+      <line x1="${x(score)}" x2="${x(score)}" y1="${T - 6}" y2="${B}" stroke="var(--lake)" stroke-width="3"/>
       ${[1, 2, 3, 4, 5, 6, 7].map((v) => `<text x="${x(v)}" y="${B + 18}" text-anchor="middle">${v}</text>`).join("")}
       <text class="strong" x="${x(score)}" y="${B + 38}" text-anchor="${anchor}">You: ${score.toFixed(1)}</text></svg>`;
   }
 
-  function report(answers, keep) {
+  function report(answers) {
     const score = mean(answers), z = (score - M) / SD;
     const pct = Math.min(99, Math.max(1, Math.round(100 * normalCdf(z))));
     const where = z < -0.5 ? "below the average" : z > 0.5 ? "above the average" : "close to the average";
@@ -94,23 +88,10 @@
       <h3>How to read this</h3>
       <p>This is a research measure. It can’t diagnose anything or say whether a relationship is healthy, and scores shift a good deal from month to month. It also leaves out what matters most: whether the other person welcomes the attention.</p>
       <p>If someone’s attention is making you feel unsafe, the <a href="https://www.thehotline.org/">National Domestic Violence Hotline</a> is free and confidential in the US at 1-800-799-7233.</p>
-      <p id="pri-saved" role="status">${keep ? "Saving your answers…" : "Your answers were not saved."}</p>
       <button class="button quiet" type="button">Start over</button></div>`;
     root.querySelector("button").onclick = intro;
     root.scrollIntoView({ block: "start" });
     root.querySelector("h3").focus({ preventScroll: true });
-    if (keep) save(answers);
-  }
-
-  async function save(answers) {
-    const status = root.querySelector("#pri-saved");
-    try { // A plain-text body keeps this a simple request, which Apps Script requires.
-      const res = await fetch(endpoint, { method: "POST", body: JSON.stringify({ answers }) });
-      if (!(await res.json()).ok) throw new Error("rejected");
-      status.textContent = "Your anonymous answers were saved. Thank you.";
-    } catch {
-      status.textContent = "Your report is fine, but your answers could not be saved.";
-    }
   }
   intro();
 })();

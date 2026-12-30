@@ -4,19 +4,20 @@
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const normal = () => Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand());
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const person = (age, years) => { const z = normal(); return { age: clamp(age + 6 * z, 18, 60), years: clamp(years + 2.2 * (0.6 * z + 0.8 * normal()), 0.2, 16) }; };
-  const apart = Array.from({ length: 30 }, () => person(27, 3.2));
-  const together = Array.from({ length: 110 }, () => person(36, 7));
+  const person = (school, strain) => { const z = normal(); return { school: clamp(school + 2 * z, 8, 23), strain: clamp(strain + 1.8 * (-0.4 * z + 0.92 * normal()), 0, 10) }; };
+  const apart = Array.from({ length: 90 }, () => person(16.8, 5.6));
+  const together = Array.from({ length: 330 }, () => person(14.2, 4));
 
-  // Pair each long-distance person with the closest unused person who lives with a partner.
+  // Pair each long-distance person with the closest unused cohabitating person.
   const free = new Set(together), pairs = [];
   for (const a of apart) {
     let best = null, d = Infinity;
-    for (const t of free) { const e = ((a.age - t.age) / 7) ** 2 + ((a.years - t.years) / 2.6) ** 2; if (e < d) { d = e; best = t; } }
-    if (d < 0.35) { free.delete(best); pairs.push([a, best]); }
+    for (const t of free) { const e = ((a.school - t.school) / 2.2) ** 2 + ((a.strain - t.strain) / 1.9) ** 2; if (e < d) { d = e; best = t; } }
+    if (d < 0.12) { free.delete(best); pairs.push([a, best]); }
   }
   const mean = (g, k) => g.reduce((s, p) => s + p[k], 0) / g.length;
-  const x = (age) => 44 + (age - 16) / 46 * 466, y = (yrs) => 280 - yrs / 17 * 268;
+  const x = (v) => 44 + (v - 7) / 17 * 466, y = (v) => 280 - v / 10.5 * 268;
+  const typical = (k) => pairs.reduce((s, [a, b]) => s + Math.abs(a[k] - b[k]), 0) / pairs.length;
   const root = document.getElementById("match"), svg = root.querySelector("svg");
 
   function show(mode) {
@@ -25,23 +26,22 @@
     const inPair = new Set(pairs.flat());
     const dot = (p, own) => {
       const faded = matched && !inPair.has(p);
-      return `<circle cx="${x(p.age)}" cy="${y(p.years)}" r="${own ? 5.5 : 5}" fill="${own ? "#17687d" : "#fff"}" stroke="${own ? "#fff" : "#55575d"}" stroke-width="${own ? 1.5 : 2}" opacity="${faded ? 0.15 : 1}"/>`;
+      return `<circle cx="${x(p.school)}" cy="${y(p.strain)}" r="${own ? 4.5 : 4}" fill="${own ? "var(--lake)" : "var(--surface)"}" stroke="${own ? "var(--surface)" : "var(--ink)"}" stroke-width="${own ? 1 : 1.5}" opacity="${faded ? 0.15 : 1}"/>`;
     };
-    svg.innerHTML = `<line x1="44" x2="510" y1="280" y2="280" stroke="#a9aaad"/>
-      ${[20, 30, 40, 50, 60].map((a) => `<text x="${x(a)}" y="298" text-anchor="middle">${a}</text>`).join("")}
-      ${[0, 5, 10, 15].map((v) => `<line x1="44" x2="510" y1="${y(v)}" y2="${y(v)}" stroke="#e6e6e5"/><text x="36" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("")}
-      <text x="277" y="322" text-anchor="middle">Age</text><text transform="translate(12 146) rotate(-90)" text-anchor="middle">Years together</text>
-      ${matched ? pairs.map(([a, b]) => `<line x1="${x(a.age)}" y1="${y(a.years)}" x2="${x(b.age)}" y2="${y(b.years)}" stroke="#17181b" stroke-width="1.5"/>`).join("") : ""}
+    svg.innerHTML = `<line x1="44" x2="510" y1="280" y2="280" stroke="var(--edge)"/>
+      ${[8, 12, 16, 20].map((a) => `<text x="${x(a)}" y="298" text-anchor="middle">${a}</text>`).join("")}
+      ${[0, 5, 10].map((v) => `<line x1="44" x2="510" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="36" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("")}
+      <text x="277" y="322" text-anchor="middle">Years of schooling</text><text transform="translate(12 146) rotate(-90)" text-anchor="middle">Financial strain</text>
+      ${matched ? pairs.map(([a, b]) => `<line x1="${x(a.school)}" y1="${y(a.strain)}" x2="${x(b.school)}" y2="${y(b.strain)}" stroke="var(--ink)" stroke-width="1"/>`).join("") : ""}
       ${together.map((p) => dot(p, false)).join("")}${apart.map((p) => dot(p, true)).join("")}`;
     const gap = (k) => Math.abs(mean(A, k) - mean(B, k)).toFixed(1);
-    root.querySelector("#match-text").innerHTML = `<div class="stat"><b>${gap("age")} years</b>Difference in average age</div>
-      <div class="stat"><b>${gap("years")} years</b>Difference in time together</div>
+    root.querySelector("#match-text").innerHTML = `<div class="stat"><b>${gap("school")} years</b>Difference in average schooling</div>
+      <div class="stat"><b>${gap("strain")} points</b>Difference in average financial strain</div>
       <p style="font-size:.92rem">${matched
-        ? `Each of ${pairs.length} long-distance people is paired with a similar person who lives with a partner. Everyone else is left out.`
-        : "The two groups barely resemble each other, so any difference in passion could really be about age or time."}</p>`;
+        ? `${pairs.length} long-distance people are each paired with a similar cohabitating person. Within a pair, the two differ by about ${typical("school").toFixed(1)} years of schooling and ${typical("strain").toFixed(1)} points of strain. Everyone else is left out.`
+        : "The two groups differ before you compare how they are doing, so any difference in passion could really be about schooling or money."}</p>`;
     root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
   }
   root.addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) show(b.dataset.mode); });
   show("all");
-  document.getElementById("waffle").innerHTML = Array.from({ length: 100 }, (_, i) => `<i style="aspect-ratio:1;border-radius:50%;background:${i < 19 ? "#17687d" : "#d6d7d8"}"></i>`).join("");
 })();

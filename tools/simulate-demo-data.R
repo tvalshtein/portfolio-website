@@ -1,53 +1,42 @@
-# Simulates the fictional "tool library" survey behind the interactive demo.
-# Nothing here comes from a real study or client. Base R only:
-#   Rscript tools/simulate-demo-data.R
+# Invents the photography class survey behind the "Pick four questions" demo.
+# The numbers are chosen to make the trade-offs easy to see. Nothing here comes from a real study or client.
+# Base R only:  Rscript tools/simulate-demo-data.R
 set.seed(2026)
-n <- 1600
+n <- 1000
 
+# loading: how much a question shares with the rest of its topic.
+# extra: how much it matters for sticking with the class beyond its topic.
 items <- read.csv(text = "
-theme,loading,text
-Liking the idea,.86,A tool library is a good idea
-Liking the idea,.85,I like the thought of sharing tools with neighbors
-Liking the idea,.83,A tool library would be good for this area
-Liking the idea,.84,Borrowing tools makes sense to me
-Liking the idea,.82,I feel positive about the tool library
-What others think,.74,My friends would approve of me joining
-What others think,.72,People like me use services like this
-What others think,.70,My neighbors would expect me to take part
-What others think,.68,Someone close to me would want me to join
-What others think,.66,Most people I respect would join
-Being able to,.62,I could get there during opening hours
-Being able to,.58,I know how to sign up
-Being able to,.60,Carrying tools home would be easy for me
-Being able to,.54,The fee fits my budget
-Being able to,.56,Nothing would stop me from joining
-Existing habits,.60,I fixed something at home last month
-Existing habits,.56,I borrow things instead of buying them
-Existing habits,.52,I have a project planned
-Existing habits,.50,I visit the regular library often
-Existing habits,.54,I usually sign up for things I plan to join
+theme,loading,extra,text
+Excitement,.90,0,I love looking at great photographs
+Excitement,.91,0,Taking pictures sounds like fun
+Excitement,.90,0,I am excited to learn photography
+Excitement,.88,0,I would be proud to take a great photo
+Time and means,.90,0,I have a few free hours most weeks
+Time and means,.90,0,I can get to class without much trouble
+Time and means,.45,.70,I already own a camera I like
+Time and means,.87,0,I can comfortably afford the class
+Follow-through,.89,0,I usually finish what I start
+Follow-through,.89,0,I practice even when I don't feel like it
+Follow-through,.45,.70,I have kept up a hobby for over a year
+Follow-through,.89,0,I plan my week ahead of time
 ", strip.white = TRUE)
 
 themes <- unique(items$theme)
-R <- matrix(.50, 4, 4); diag(R) <- 1
-traits <- matrix(rnorm(n * 4), n) %*% chol(R)
+matters <- c(.3, 1.4, 1.4)                         # how much each topic matters for sticking with it
+R <- matrix(.45, 3, 3); diag(R) <- 1             # the topics are related, but they are not the same thing
+traits <- matrix(rnorm(n * 3), n) %*% chol(R)
 colnames(traits) <- themes
-
-answers <- sapply(seq_len(nrow(items)), function(j) {
-  l <- items$loading[j]
-  y <- l * traits[, items$theme[j]] + sqrt(1 - l^2) * rnorm(n)
-  findInterval(y, c(-1.4, -.5, .4, 1.3)) + 1L          # 1 to 5 agreement scale
-})
-
-# Joining depends mostly on ability and habit, and only slightly on liking the idea.
-eta <- -1 + traits %*% c(.05, .25, .75, 1.00)
-joined <- rbinom(n, 1, plogis(eta))
+own <- matrix(rnorm(n * nrow(items)), n)         # what is particular to each question
+strength <- sapply(seq_len(nrow(items)), function(j) items$loading[j] * traits[, items$theme[j]] + sqrt(1 - items$loading[j]^2) * own[, j])
+lift <- ifelse(items$theme == themes[1], .7, 0)  # most people who sign up are already excited
+answers <- sapply(seq_len(nrow(items)), function(j) findInterval(strength[, j] + lift[j], c(-1.4, -.5, .4, 1.3)) + 1L)  # 1 to 5 agreement
+stayed <- rbinom(n, 1, plogis(traits %*% matters + own %*% items$extra))  # still coming to class after three months
 
 q <- function(x) paste0('"', x, '"')
 json <- paste0(
   '{"items":[', paste0('{"theme":', q(items$theme), ',"text":', q(items$text), '}', collapse = ","),
-  '],"split":', n / 2,
-  ',"answers":[', paste(q(apply(answers, 1, paste, collapse = "")), collapse = ","),
-  '],"joined":"', paste(joined, collapse = ""), '"}')
+  '],"answers":[', paste(q(apply(answers, 1, paste, collapse = "")), collapse = ","),
+  '],"stayed":"', paste(stayed, collapse = ""), '"}')
 writeLines(json, "behavioral-science/works/short-surveys/data.json", useBytes = TRUE)
-cat("Wrote", n, "simulated respondents;", round(100 * mean(joined)), "% joined\n")
+cat("Wrote", n, "simulated students;", round(100 * mean(stayed)), "% still coming\n")

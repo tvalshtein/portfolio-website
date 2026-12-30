@@ -15,30 +15,9 @@ body-classes: home
 
 ```{=html}
     <div class="doors">
-      <a href="behavioral-science/selected-works.html">Behavioral Science</a>
+      <a href="behavioral-science/about.html">Behavioral Science</a>
       <a href="photography/index.html">Photography</a>
     </div>
-  </div>
-</section>
-<section class="band">
-  <p class="lede">I study why people do things they know they shouldn’t, and how to measure it well enough to do something about it. I’m a Senior Research Scientist at <a href="https://synd.io/">Syndio</a> in New York, and I take photographs.</p>
-</section>
-<section class="band">
-  <h2><img class="psi" src="assets/icons/psi.png" alt="">Selected works</h2>
-  <ul class="works">
-    <li><a href="behavioral-science/works/gray-areas-of-romance.html"><strong>Measuring the gray areas of romance</strong><span>Take the 13-question scale and get a scoring report.</span></a></li>
-    <li><a href="behavioral-science/works/short-surveys/index.html"><strong>Short surveys that still predict behavior</strong><span>Survey design as a search problem, with a live demo.</span></a></li>
-    <li><a href="behavioral-science/works/bedtime-procrastination.html"><strong>Getting people to bed on time</strong><span>Two randomized trials of an online exercise you can try.</span></a></li>
-    <li><a href="behavioral-science/works/adverse-relationship-pressures.html"><strong>Rethinking risk in intimate partner violence</strong><span>A model of the pressures around a couple, to explore level by level.</span></a></li>
-  </ul>
-</section>
-<section class="band">
-  <h2>Photography</h2>
-  <div class="rooms">
-    <a href="photography/places.html"><img src="photos/places/thumbs/vscodl-593c3845131b861a2b000015.jpg" alt="" loading="lazy" style="object-position:50% 45%">Places</a>
-    <a href="photography/people.html"><img src="photos/people/thumbs/portraits-21.jpg" alt="" loading="lazy">People</a>
-    <a href="photography/sports.html"><img src="photos/sports/thumbs/sports-25.jpg" alt="" loading="lazy">Sports</a>
-    <a href="photography/sundries.html"><img src="photos/sundries/thumbs/timothyvalshtein-7.jpg" alt="" loading="lazy" style="object-position:85% 50%">Sundries</a>
   </div>
 </section>
 ```

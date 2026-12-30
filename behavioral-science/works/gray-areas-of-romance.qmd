@@ -6,6 +6,12 @@ order: 2
 page-layout: full
 ---
 
+{{< tabs science works ../ >}}
+
+::: {.source}
+[*Psychological Assessment*, 2022](https://doi.org/10.1037/pas0001145) · [Data, materials and code](https://osf.io/6wecp/)
+:::
+
 *I know she likes me; all I need to do is wait for the right moment.* Countless movies, songs and books celebrate the hero who refuses to give up. The same persistence, aimed at someone who doesn't want it, is frightening. Research had plenty to say about courtship and about stalking, and few tools for the territory in between.
 
 With [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/) and [Gabriele Oettingen](https://www.psych.nyu.edu/oettingen/), I built one. The presumptuous romantic intentions (PRI) scale asks how likely you would be to do 13 things to win someone's attention, from sending lots of gifts to going through their private things.
@@ -15,41 +21,52 @@ With [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/) and [Gabriele Oet
 It takes about two minutes, and you get a scoring report at the end. A few questions mention sexual behavior.
 
 ```{=html}
-<!-- To save answers to Google Drive, paste the web app address from tools/pri-responses.gs into data-endpoint. While it is empty, nothing is sent. -->
-<div class="demo panel" id="pri" data-endpoint="">
+<div class="demo panel" id="pri">
   <noscript>The survey needs JavaScript.</noscript>
 </div>
 <script src="../../assets/works/pri.js" defer></script>
 ```
 
+## Use it in your research
+
+The PDF has the instructions, all 13 items, the response options, scoring and the five-item short form. You're welcome to use it in your research. Please cite the *Psychological Assessment* article when you do.
+
+[Download the PRI scale (PDF)](../../assets/works/PRI-Scale.pdf){.button download="PRI-Scale.pdf"}
+
 ## How we built it
 
 We began with a checklist used to ask victims about unwanted pursuit and turned it around, so that it asks pursuers about their intentions. Five studies with 2,137 participants took that pool of 53 items down to 13. We refined the items in one half of the first sample and tested the structure in the other half, so the scale was never graded on the data that shaped it.
 
-What emerged is one general tendency, presumptuousness, with three flavors. The bars show how strongly each item goes with its own group (its factor loading, where 1 is the maximum).
+What emerged is one general tendency, presumptuousness, with three flavors: **conspicuous** (surprising or unexpected appearances), **insecure** (suspicion and fear of rejection) and **crude** (sexual or vulgar behavior).
+
+### Some intentions are common, and some are rare
 
 ```{=html}
 <div class="demo panel">
-  <div class="bars">
-    <h4>Conspicuous: surprising or unexpected appearances</h4>
-    <span>Send them cards or letters without telling them</span><span class="v" style="--v:.83">.83</span>
-    <span>Send them lots of gifts</span><span class="v" style="--v:.69">.69</span>
-    <span>Surprise them by showing up unannounced</span><span class="v" style="--v:.68">.68</span>
-    <span>Show up before or after they get off work</span><span class="v" style="--v:.65">.65</span>
-    <span>Show up before/after their social activities</span><span class="v" style="--v:.54">.54</span>
-    <h4>Insecure: suspicion and fear of rejection</h4>
-    <span>Ask them about their relationships with other people</span><span class="v" style="--v:.76">.76</span>
-    <span>Watch them from a distance</span><span class="v" style="--v:.75">.75</span>
-    <span>Check up on them through mutual acquaintances/friends</span><span class="v" style="--v:.70">.70</span>
-    <span>Go through their private things</span><span class="v" style="--v:.42">.42</span>
-    <h4>Crude: sexual or vulgar behavior</h4>
-    <span>Send explicit images to them</span><span class="v" style="--v:.77">.77</span>
-    <span>Touch them in an intimate way</span><span class="v" style="--v:.60">.60</span>
-    <span>Describe sex acts to them</span><span class="v" style="--v:.60">.60</span>
-    <span>Use profanity and/or obscenities when talking to them</span><span class="v" style="--v:.57">.57</span>
-  </div>
-  <p class="fig-note">Exploratory factor analysis, Study 1 training sample. Redrawn from Table 2 of the article.</p>
+  <p class="demo-key"><span><i style="background:#56bfdb"></i>Conspicuous</span><span><i style="background:#b8a48c"></i>Insecure</span><span><i style="background:#a7adb0"></i>Crude</span><span>White line: median</span></p>
+  <svg id="pri-ridge" class="chart wide-text" viewBox="0 0 860 590" role="img" aria-label="Ridgeline plot of answers to each of the 13 items, from most to least endorsed. Showing up before or after work has a median of 5 out of 7. Going through private things has a median of 1."></svg>
+  <p class="fig-note">Study 2, 445 participants. Taller means more people gave that answer, smoothed between the seven options. Redrawn from the supplement’s data. In this sample the social activities item asked about classes.</p>
 </div>
+```
+
+Showing up around someone's workday is something many people would do. Going through their private things is not. A useful scale needs both kinds of items, so it can tell apart people at the low end and at the high end.
+
+### Three flavors of one thing
+
+```{=html}
+<div class="demo panel">
+  <div class="demo-main" style="margin-top:0">
+    <div>
+      <div class="stat"><b id="pri-same">.47</b>Average correlation within a flavor</div>
+      <div class="stat"><b id="pri-diff">.25</b>Average correlation between flavors</div>
+      <p>Items in the same flavor, outlined in white, go together most. Nearly all the others are positively related too, which is why one overall score makes sense.</p>
+      <p id="pri-pair" aria-live="polite" style="min-height:5.5em">Point at a square, or tap it, to see the pair.</p>
+    </div>
+    <svg id="pri-heat" class="chart" viewBox="0 0 560 530" role="img" aria-label="Heatmap of correlations among the 13 items. Correlations average .47 within a flavor and .25 between flavors."></svg>
+  </div>
+  <p class="fig-note">Study 2, 432 participants who answered all 13 items. Correlations run from −1 to 1, and brighter squares are stronger. Calculated for this page from the <a href="https://osf.io/6wecp/">public data</a>.</p>
+</div>
+<script src="../../assets/works/pri-figures.js" defer></script>
 ```
 
 ## What we found
@@ -64,5 +81,3 @@ I led the conceptualization, data collection, analysis and writing.
 ## In the press
 
 Francine Russo interviewed me about this work for *Scientific American*: [Psychologists Struggle to Explain the Mind of the Stalker](https://www.scientificamerican.com/article/psychologists-struggle-to-explain-the-mind-of-the-stalker/) (July 2023).
-
-[Read the article](https://doi.org/10.1037/pas0001145) · [Free preprint](https://doi.org/10.31234/osf.io/8p3sz) · [Data, materials and code](https://osf.io/6wecp/)
