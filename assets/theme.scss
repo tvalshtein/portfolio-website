@@ -253,5 +253,14 @@ body:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 900px) { .methods { grid-template-columns: 1fr 1fr; } } @media (max-width: 520px) { .methods { grid-template-columns: 1fr; } }
 
 // Charts that use the wider, larger-text layout on phones
-.wide-text text { transition: none; } @media (max-width: 600px) { .panel .wide-text text { font-size: 17px; } .panel #vd-map text { font-size: 14px; } .panel #pri-heat text { font-size: 15px; } }
+.wide-text text { transition: none; } @media (max-width: 600px) { .panel .wide-text text { font-size: 17px; } .panel #vd-map text { font-size: 14px; } }
 [data-hit] { cursor: pointer; outline: none; } [data-hit]:focus-visible > rect { stroke: $ink; stroke-width: 3; }
+
+// PRI validation correlations
+.vmat { columns: 2; column-gap: 2.5rem; margin-top: 1rem; }
+.demo.panel .vmat table { background: transparent; } .vmat table { width: 100%; break-inside: avoid; margin: 0 0 1.6rem; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: .85rem; line-height: 1.25; }
+.vmat thead th { color: $soft; font-weight: 400; font-size: .74rem; text-align: center; vertical-align: bottom; padding: 0 0 .3rem; }
+.vmat thead th:first-child { width: 42%; color: $ink; font: 500 1.08rem/1.25 $headings-font-family; text-align: left; }
+.vmat tbody th { font-weight: 400; text-align: left; padding: .3rem .5rem .3rem 0; } .vmat td { text-align: center; padding: .3rem 0; font-variant-numeric: tabular-nums; } .vmat td.sig { font-weight: 700; }
+.vmat .short { display: none; text-decoration: none; }
+@media (max-width: 1100px) { .vmat { columns: 1; } } @media (max-width: 600px) { .vmat .long { display: none; } .vmat .short { display: inline; } .vmat thead th { font-size: .66rem; } .vmat thead th:first-child { font-size: 1rem; } }

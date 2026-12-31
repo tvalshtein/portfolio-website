@@ -1,5 +1,6 @@
-// Ridgeline and correlation heatmap for the 13 PRI items.
-// Counts and correlations were computed from the public Study 2 data (https://osf.io/6wecp/); no individual answers are stored here.
+// Ridgeline of the 13 PRI items, and correlations between the PRI and 31 validation measures.
+// Counts were computed from the public Study 2 data (https://osf.io/6wecp/); no individual answers are stored here.
+// Correlations are from Table 7 of the article (https://doi.org/10.1037/pas0001145).
 (() => {
   const $ = (id) => document.getElementById(id);
   const FACETS = [["Conspicuous", "#56bfdb"], ["Insecure", "#b8a48c"], ["Crude", "#a7adb0"]];
@@ -18,7 +19,6 @@
     ["Describe sex acts to them", "Describe sex acts", 2, [180, 65, 48, 61, 47, 19, 25]],
     ["Use profanity and/or obscenities when talking to them", "Profanity", 2, [102, 79, 57, 73, 52, 32, 47]],
   ];
-  const R = [[59],[58,53],[37,37,50],[54,51,61,57],[34,27,38,33,46],[24,27,35,20,36,42],[36,28,32,21,38,47,40],[21,33,34,24,36,43,39,25],[18,12,18,20,20,20,6,4,28],[39,33,36,31,35,43,13,26,33,45],[28,26,35,25,36,37,16,20,34,57,54],[15,14,16,14,11,18,-4,8,8,37,40,40]];
   const total = (c) => c.reduce((a, b) => a + b, 0), avg = (c) => c.reduce((s, n, i) => s + n * (i + 1), 0) / total(c);
 
   // ---- Ridgeline: smoothed answers to each item, least to most endorsed ----
@@ -40,31 +40,26 @@
   }
   ridge(); narrow.addEventListener("change", ridge);
 
-  // ---- Correlation heatmap ----
-  // Phones get smaller squares without numbers inside, and numbered columns
-  const small = narrow.matches, C = small ? 18 : 33, LX = small ? 182 : 158, T = 8, map = $("pri-heat");
-  if (small) map.setAttribute("viewBox", "0 0 402 250");
-  const mix = (r) => { const t = Math.min(1, Math.max(0, r) / 0.62), a = [32, 36, 38], b = [86, 191, 219]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`; };
-  const dec = (r) => (r < 0 ? "−" : "") + Math.abs(r).toFixed(2).slice(1);
-  let s = "";
-  R.forEach((row, i) => row.forEach((v, j) => {
-    const a = ITEMS[i + 1], b = ITEMS[j], r = v / 100;
-    s += `<g data-cell="${i + 1},${j}"><rect x="${LX + j * C + 1}" y="${T + i * C + 1}" width="${C - 2}" height="${C - 2}" fill="${mix(r)}"/>${small ? "" : `<text x="${LX + j * C + C / 2}" y="${T + i * C + C / 2 + 4}" text-anchor="middle" pointer-events="none" style="font-size:11px;fill:${r > 0.36 ? "#101112" : "var(--ink)"}">${dec(r)}</text>`}</g>`;
-  }));
-  ITEMS.forEach(([, short, f], i) => {
-    if (i) s += `<text x="${LX - 8}" y="${T + (i - 1) * C + C / 2 + 4}" text-anchor="end" style="fill:${FACETS[f][1]}">${small ? `${short} ${i + 1}` : short}</text>`;
-    if (i < 12) s += small ? `<text x="${LX + i * C + C / 2}" y="${T + 12 * C + 17}" text-anchor="middle" style="font-size:13px;fill:${FACETS[f][1]}">${i + 1}</text>` : `<text transform="translate(${LX + i * C + C / 2 + 4} ${T + 12 * C + 10}) rotate(-52)" text-anchor="end" style="fill:${FACETS[f][1]}">${short}</text>`;
-  });
-  for (const [from, to] of [[0, 4], [5, 8], [9, 12]]) { // Outline the pairs that belong to the same flavor
-    const px = (v) => LX + v * C, py = (v) => T + (v - 1) * C; let d = `M${px(from)} ${py(from + 1)}`;
-    for (let k = from; k < to; k++) d += `H${px(k + 1)}V${py(k + 2)}`;
-    s += `<path d="${d}H${px(from)}Z" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none"/>`;
-  }
-  map.innerHTML = s;
-  const pairs = R.flatMap((row, i) => row.map((v, j) => [ITEMS[i + 1][2] === ITEMS[j][2], v / 100]));
-  const m = (same) => { const l = pairs.filter((p) => p[0] === same); return dec(l.reduce((t, p) => t + p[1], 0) / l.length); };
-  $("pri-same").textContent = m(true); $("pri-diff").textContent = m(false);
-  const tip = $("pri-pair"), rest = tip.innerHTML;
-  const read = (e) => { const c = e.target.closest("[data-cell]"); if (!c) return; const [i, j] = c.dataset.cell.split(",").map(Number); tip.innerHTML = `<strong>${dec(R[i - 1][j] / 100)}</strong> ${ITEMS[i][0]}, and ${ITEMS[j][0].charAt(0).toLowerCase() + ITEMS[j][0].slice(1)}.`; };
-  map.addEventListener("pointerover", read); map.addEventListener("click", read); map.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") tip.innerHTML = rest; });
+  // ---- Correlations with the validation measures ----
+  // Each row: overall, conspicuous, insecure, crude, in hundredths. * means p < .05.
+  const COLS = [["Overall", "Overall"], ["Conspicuous", "Consp."], ["Insecure", "Insec."], ["Crude", "Crude"]];
+  const VALID = [
+    ["Personality", [["Extraversion", "12* 10 17* 7"], ["Neuroticism", "16* 9 21* 15*"]]],
+    ["Relationships", [["Mate retention", "35* 32* 35* 29*"], ["Commitment to pursue", "27* 28* 26* 21*"], ["Sexual narcissism", "25* 24* 24* 24*"], ["Romantic beliefs", "19* 20* 15* 16*"],
+      ["Anxious attachment", "16* 8 13* 26*"], ["Relationship quality", "11* 13* -1 15*"], ["Avoidant attachment", "-7 -10 -7 -1"]]],
+    // The article's self-control score runs from good to poor, so it is labeled that way here
+    ["Self-regulation", [["Poor self-control", "24* 13* 29* 26*"], ["Impulsiveness: motor", "23* 20* 25* 20*"], ["Behavioral activation", "14* 16* 11 11"], ["Impulsiveness: attention", "12* 4 19* 13*"], ["Impulsiveness: nonplanning", "3 -1 6 4"]]],
+    ["Social and emotional", [["Entitlement", "33* 29* 30* 33*"], ["Submissive compassion", "28* 28* 25* 25*"], ["Need to belong", "15* 11* 20* 11*"], ["Need for sharedness", "6 7 15* -5"],
+      ["Need for shared reality", "6 6 2 9"], ["Compassion", "2 5 2 -3"], ["Intellectual humility", "-10 -10 -8 -12*"], ["Empathic concern", "-12* -12* -11* -10"]]],
+    ["Dark personality", [["Narcissism (SD3)", "31* 35* 23* 25*"], ["Narcissistic grandiosity", "31* 28* 28* 31*"], ["Psychopathy (SD3)", "26* 22* 28* 23*"], ["Narcissistic vulnerability", "22* 14* 23* 26*"],
+      ["Narcissistic admiration", "19* 18* 19* 14*"], ["Narcissistic rivalry", "18* 12* 17* 25*"], ["Psychopathy (LSRP)", "18* 14* 18* 19*"], ["Narcissism (NPI)", "17* 14* 13* 20*"], ["Machiavellianism (SD3)", "15* 9 13* 20*"]]],
+  ];
+  const dec = (v) => (v < 0 ? "−" : "") + "." + String(Math.abs(v)).padStart(2, "0");
+  const cell = (code) => {
+    const v = parseInt(code, 10), t = Math.min(1, Math.abs(v) / 38), to = v < 0 ? [184, 164, 140] : [32, 112, 136];
+    const fill = [32, 36, 38].map((c, i) => Math.round(c + (to[i] - c) * t)).join(",");
+    return `<td class="${code.endsWith("*") ? "sig" : ""}" style="background:rgb(${fill})">${dec(v)}</td>`;
+  };
+  $("pri-valid").innerHTML = VALID.map(([group, rows]) => `<table><thead><tr><th scope="col">${group}</th>${COLS.map(([long, short]) => `<th scope="col"><span class="long">${long}</span><abbr class="short" title="${long}">${short}</abbr></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([name, codes]) => `<tr><th scope="row">${name}</th>${codes.split(" ").map(cell).join("")}</tr>`).join("")}</tbody></table>`).join("");
 })();

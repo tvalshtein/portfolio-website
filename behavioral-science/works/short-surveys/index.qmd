@@ -8,15 +8,15 @@ page-layout: full
 
 {{< tabs science works ../../ >}}
 
-Organizations often want to know two things about an audience: what are these people likely to do, and why? The usual way to find out is to ask them. But people who say they love an idea often never act on it, and a survey long enough to capture every reason is one that few people finish.
+Organizations often want to know two things about an audience of interest: what are these people likely to do (e.g., "buy our product...or not"), and why? The usual way to find out is to ask them. But people who say they love an idea often never act on it, and a survey long enough to capture every reason is one that few people finish.
 
-At Hive Science I led the work on this problem. We built short measures of motivation, checked them against what people later did, and made the process repeatable for new topics. This page follows one invented example through the same decisions.
+At Hive Science I led the work on exactly this problem. We built a pool of items about a whole bunch of aspects of human motivation, checked them against what people actually did later on (their real behavior!), and made the process repeatable for new topics. This page follows one invented example through the same decisions.
 
 *Key details have been changed or left out to protect Hive Science's intellectual property.*
 
 ## The problem
 
-A photography school signs up 1,000 new students. Three months later, about half have stopped coming. The school would like to know on day one who is likely to leave, and why, so it can help them early. It also teaches cooking and ceramics, and hopes to use the same approach there.
+An art school known for its photography program signs up 1,000 new students. Three months later, about half of the students have stopped coming. The school would like to know on day one who is likely to leave the photography program, and why, so it can help them make smarter decisions and understand their students better. They also offer cooking and ceramics programs, too, and hope to use the same approach in those programs if they can.
 
 New students will answer only four questions. The school has written 12, covering three reasons people stay: **excitement** about the subject, the **time and means** to do it, and **follow-through**. Which four should it ask?
 
@@ -26,7 +26,7 @@ A good answer does three jobs at once:
 - **Cover the whole idea.** All three reasons survive the cutting, so the school can learn why someone might leave.
 - **Predict behavior.** Students with higher scores are the ones who keep coming. This job gets the most weight.
 
-A traditional scale is judged mostly on the first job. That was my training, and it's how I built the [presumptuous romantic intentions scale](../gray-areas-of-romance.qmd). But the surest way to make questions agree is to ask the same thing several ways. For this school, that could mean four questions about excitement, which most new students already have. Asking for all three jobs changes the work:
+A traditional scale is judged mostly on the first job. That was what my graduate training in psychometrics taught, and it's how I built the [presumptuous romantic intentions scale](../gray-areas-of-romance.qmd). But the surest way to make questions agree is to ask the same thing several ways. For this school, that could mean four questions about excitement, which most new students already have. Asking for all three jobs changes the work:
 
 ```{=html}
 <table class="compare" data-quarto-disable-processing="true">

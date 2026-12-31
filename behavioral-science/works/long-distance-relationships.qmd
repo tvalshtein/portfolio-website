@@ -12,7 +12,7 @@ page-layout: full
 [*Journal of Social and Personal Relationships*, 2026](https://doi.org/10.1177/02654075251371365) · [Project on OSF](https://osf.io/fpwn4/)
 :::
 
-Is distance bad for a relationship? Cohabitating and long-distance couples differ in many ways before you ever compare how they are doing. That makes a simple comparison misleading. In work I co-led with Ana DiGiovanni, we used a multinational dataset collected during COVID-19 to make the comparison fairer.
+Is doing long-distance bad for a romantic relationship? Cohabitating and long-distance couples differ in many ways before you ever compare how they are doing. That makes a simple comparison misleading. In work I co-led with Ana DiGiovanni, we used a multinational dataset collected during COVID-19 to make the comparison fairer.
 
 ## Making it fair
 

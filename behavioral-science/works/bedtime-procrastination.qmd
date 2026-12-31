@@ -1,6 +1,6 @@
 ---
 title: "Getting people to bed on time"
-description: "Two randomized trials of MCII, also known as WOOP, a self-regulation strategy you can try."
+description: "Two randomized trials of MCII, a self-regulation strategy."
 where: "Psychology & Health, 2020"
 order: 5
 page-layout: full
@@ -67,4 +67,4 @@ MCII increased people's commitment to reducing bedtime procrastination. Three we
 
 People didn't sleep more. Most of the reduction came from revising the intended bedtime to one they could keep, instead of getting to bed earlier. Our participants already slept close to eight hours, so that may have been the more sensible fix, but it is a different one from what we expected. The benefit also didn't show up on a standard questionnaire about bedtime procrastination, which asks people for a general impression instead of nightly times.
 
-Everything here was self-reported by students. The next tests should use objective sleep tracking, and people whose mornings aren't negotiable.
+Everything here was self-reported by students. Although objective indicators of sleep paint a slightly orthogonal picture from subjective reports, it'd be worth looking into more. Also, studying people whose mornings aren't as flexible as college students might lead us to find a slightly different pattern of results.

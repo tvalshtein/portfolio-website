@@ -51,30 +51,23 @@ What emerged is one general tendency, presumptuousness, with three flavors: **co
 
 Showing up around someone's workday is something many people would do. Going through their private things is not. A useful scale needs both kinds of items, so it can tell apart people at the low end and at the high end.
 
-### Three flavors of one thing
+### The company it keeps
+
+Across the five studies we also compared scores with 31 other measures. Most links are small, so the scale isn't an old measure under a new name. The strongest are with mate retention, meaning the things people do to hold on to a partner, and with entitlement and narcissism. Some links we expected never appeared: avoidant attachment, compassion and the need for shared reality all sat close to zero.
 
 ```{=html}
 <div class="demo panel">
-  <div class="demo-main" style="margin-top:0">
-    <div>
-      <div class="stat"><b id="pri-same">.47</b>Average correlation within a flavor</div>
-      <div class="stat"><b id="pri-diff">.25</b>Average correlation between flavors</div>
-      <p>Items in the same flavor, outlined in white, go together most. Nearly all the others are positively related too, which is why one overall score makes sense.</p>
-      <p id="pri-pair" aria-live="polite" style="min-height:5.5em">Point at a square, or tap it, to see the pair.</p>
-    </div>
-    <svg id="pri-heat" class="chart" viewBox="0 0 560 530" role="img" aria-label="Heatmap of correlations among the 13 items. Correlations average .47 within a flavor and .25 between flavors."></svg>
-  </div>
-  <p class="fig-note">Study 2, 432 participants who answered all 13 items. Correlations run from −1 to 1, and brighter squares are stronger. Calculated for this page from the <a href="https://osf.io/6wecp/">public data</a>.</p>
+  <p class="demo-key"><span><i style="background:#207088"></i>Higher together</span><span><i style="background:#b8a48c"></i>One higher, the other lower</span><span>Bold: statistically significant (p &lt; .05)</span></p>
+  <div id="pri-valid" class="vmat"></div>
+  <p class="fig-note">Correlations run from −1 to 1, and stronger color means a stronger link. Redrawn from Table 7 of the <a href="https://doi.org/10.1037/pas0001145">article</a>. Each row comes from one of the five studies, so different rows describe different groups of people.</p>
 </div>
 <script src="../../assets/works/pri-figures.js" defer></script>
 ```
-
 ## What we found
 
 - **Intentions predict behavior.** Scores explained about 12% of the differences in what people reported doing over the following month, and about 14% once the three subscales were included.
 - **Comparisons are fair.** The scale works the same way for women and men, and for single and partnered people.
 - **Intentions move.** Scores three to four weeks apart correlated only moderately (.61 and .55). The scale describes where someone is now, and it shouldn't be read as a fixed trait.
-- **The company it keeps.** Higher scorers tended to be more extraverted and more committed to the pursuit. They also reported more entitlement, impulsivity and narcissism.
 
 I led the conceptualization, data collection, analysis and writing.
 

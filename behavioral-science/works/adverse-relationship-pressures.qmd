@@ -18,11 +18,11 @@ An estimated 40% of people in the United States experience intimate partner viol
 
 Adverse Relationship Pressures (ARPs) are the forces that come before IPV. They act on each partner, on the couple as a unit (the dyad), and on the social systems around them. Earlier models tend to add up risk factors for one person. The Dyadic Socioecological Model starts from two people, each with a world of their own, who shape one another.
 
-The paper explains this through a hypothetical couple. Here they are called Sam and Alex. The names and the story are invented.
+The paper explains this through a hypothetical couple. Here we'll call them Sam and Alex. The names and the story are invented by me for the sake of explanation.
 
 Sam and Alex have been married for eight years and have two children under six. They met in Alex's hometown and moved five hours away, to be near Sam's family. Since then the warehouse where Sam works has cut shifts, the rent has gone up, and the one low-cost counseling clinic in town has a months-long waiting list. Most weeks they manage. Lately, a late bill or a short reply can turn into a fight that neither of them knows how to end.
 
-It would be easy to look for the one of them who is "the problem." The model asks a different question: what is pressing on each of them, on the two of them together, and from outside? Pressures at every level can be *shared*, reaching both partners alike, or *differentiated*, reaching each of them differently. Point at any part to follow their story, or tap it to keep it open. The labels along the bottom trace one context through all of the levels.
+It'd be easy to look for the one of them who is "the problem." Our model frames things slightly differently: what's pressing on each of them uniquely, on the two of them together, and from outside their relationship? Pressures at every level can be *shared*, reaching both partners alike, or *differentiated*, reaching each of them differently. Point at any part to follow their story, or tap it to keep it open. The labels along the bottom trace one context through all of the levels.
 
 ```{=html}
 <div class="demo panel" id="arp">
@@ -59,7 +59,7 @@ None of this excuses violence. It explains where there are chances to prevent it
 
 ## A research agenda
 
-The paper sets out seven thematic areas for future ARP research. One of them, the pressures themselves, is split here into individual, proximal and distal factors, as it is in the paper's figure. Point at an area or a topic for more.
+The paper sets out seven thematic areas for future ARP research. One of them, the pressures themselves, is split here into individual, proximal, and distal factors, as it is in the paper's figure. Point at an area or a topic for more information.
 
 ```{=html}
 <div class="demo panel" id="agenda"></div>
@@ -67,6 +67,6 @@ The paper sets out seven thematic areas for future ARP research. One of them, th
 <script src="../../assets/works/arp.js" defer></script>
 ```
 
-I shared the conceptualization and writing, and made the figures. The work took shape through a panel at the 2024 International Association for Relationship Research conference.
+My co-authors and I conceptualized and wrote the paper, the figures on this site were iterated on by me. The work took shape through conversations at an interactive panel at the 2024 International Association for Relationship Research conference.
 
 If you or someone you know needs support, the [National Domestic Violence Hotline](https://www.thehotline.org/) is free and confidential in the US at 1-800-799-7233.
