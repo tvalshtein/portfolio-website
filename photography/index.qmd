@@ -8,7 +8,7 @@ page-layout: full
 
 ```{=html}
 <div class="rooms">
-  <a href="streets.html"><img src="../photos/streets/thumbs/streets-alt2.jpg" alt="">Streets</a>
+  <a href="streets.html"><img src="../photos/streets/thumbs/barcelona-metro.jpg" alt="" style="object-position:50% 12%">Streets</a>
   <a href="places.html"><img src="../photos/places/thumbs/vscodl-593c3845131b861a2b000015.jpg" alt="" style="object-position:50% 45%">Places</a>
   <a href="people.html"><img src="../photos/people/thumbs/portraits-21.jpg" alt="">People</a>
   <a href="sports.html"><img src="../photos/sports/thumbs/sports-25.jpg" alt="">Sports</a>
