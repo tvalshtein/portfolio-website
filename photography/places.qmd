@@ -1,7 +1,7 @@
 ---
 title: "Places"
-subtitle: "Streets, storefronts and open country."
-description: "Photographs by Timothy J. Valshtein. Streets, storefronts and open country."
+subtitle: "Landscapes, landmarks, buildings and the rooms inside them."
+description: "Photographs by Timothy J. Valshtein. Landscapes, landmarks, buildings and the rooms inside them."
 page-layout: full
 ---
 

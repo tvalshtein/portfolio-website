@@ -4,7 +4,7 @@
   From the Positron terminal, in the project folder:
     powershell -ExecutionPolicy Bypass -File tools/add-photos.ps1 -Category places -Source "D:\some\folder"
 
-  -Category  people, places, sports or sundries
+  -Category  people, streets, places, sports or sundries
   -Source    one .jpg, or a folder of them (subfolders are ignored)
 
   Each photo becomes a 1800px file and an 800px thumbnail. Camera metadata,
@@ -12,7 +12,7 @@
   A row is added to photos/captions.csv so you can write the description.
 #>
 param(
-  [Parameter(Mandatory=$true)][ValidateSet('people','places','sports','sundries')][string]$Category,
+  [Parameter(Mandatory=$true)][ValidateSet('people','streets','places','sports','sundries')][string]$Category,
   [Parameter(Mandatory=$true)][string]$Source
 )
 $ErrorActionPreference = 'Stop'

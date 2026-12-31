@@ -34,9 +34,9 @@
   }
   const top = (list, key) => list.reduce((m, s) => (s[key] > m[key] ? s : m));
   const PRESETS = {
-    consistent: [top(all, "x"), "This is the survey that looks best on paper: short, tidy, and clearly about one thing. But that thing is excitement, and most people who sign up are already excited, whether or not they last. Try swapping any one question. Consistency always falls, so a search that rewards only consistency stops here."],
-    predictive: [top(all, "y"), "The best predictor of all 495. But it skips excitement, its questions agree only loosely, so a low score would not tell the school much about what to fix."],
-    both: [top(all.filter((s) => s.cover === 3 && s.x >= 0.7), "y"), "The best predictor among surveys that touch all three topics and keep consistency at .70 or higher, a common rule of thumb. It gives up some tidiness and a little prediction, and it says something about each reason people stay or quit."],
+    consistent: [top(all, "x"), "This is the survey that looks best on paper: short, tidy, and clearly about one thing. But that thing is excitement, and most people who sign up are already excited, whether or not they last."],
+    predictive: [top(all, "y"), "The best predictor of all 495. But it skips excitement, and its questions agree only loosely, so a low score would not tell the school much about what to fix."],
+    both: [top(all.filter((s) => s.cover === 3 && s.x >= 0.7), "y"), "The best predictor among surveys that cover all three reasons and keep consistency at .70 or higher, a common rule of thumb. It gives up some tidiness and a little prediction, and it says something about each reason people stay or quit."],
   };
 
   const themes = [...new Set(data.items.map((d) => d.theme))];
@@ -96,7 +96,7 @@
     near.setAttribute("visibility", s ? "visible" : "hidden");
     plot.style.cursor = s ? "pointer" : "";
     if (s) { near.setAttribute("cx", sx(s.x)); near.setAttribute("cy", sy(s.y)); }
-    $("d-tip").textContent = s ? `${s.cover} of 3 topics, consistency ${dec(s.x)}, right ${per100(s.y)} times in 100. Click to load it.` : TIP;
+    $("d-tip").textContent = s ? `${s.cover} of 3 reasons, consistency ${dec(s.x)}, right ${per100(s.y)} times in 100. Click to load it.` : TIP;
   });
   plot.addEventListener("pointerleave", () => { near.setAttribute("visibility", "hidden"); $("d-tip").textContent = TIP; });
   plot.addEventListener("click", (e) => { const s = nearest(e); if (s) load(s.set); });

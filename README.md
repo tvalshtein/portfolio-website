@@ -17,6 +17,7 @@ Open this folder in Positron, open `index.qmd`, and click **Preview**. Pages ref
 | Photography overview | `photography/index.qmd` |
 | Publications | `behavioral-science/publications.yml` |
 | Resume | `resume/resume.typ`, then run the command below |
+| Teaching statement | replace `assets/TJValshtein-Teaching-Statement.pdf` (same file name) |
 | Photo order and descriptions | `photos/captions.csv` (photos appear in the order listed) |
 | Menu and footer | `_quarto.yml` |
 | Links under a page title | `tools/shortcodes.lua` (the `SECTIONS` list) |

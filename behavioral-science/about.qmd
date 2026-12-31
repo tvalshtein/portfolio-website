@@ -10,45 +10,47 @@ page-layout: full
 ![Timothy J. Valshtein, PhD](../assets/headshot.jpg){fig-alt="Timothy Valshtein in a dark suit, white shirt and striped tie, with a boutonniere"}
 
 ::: {}
-I'm a social psychologist by training and a Senior Research Scientist at [Syndio](https://synd.io/), where I study how organizations make decisions about pay.
+Hey, I'm Tim! I'm a social psychologist by training and a Senior Research Scientist at [Syndio](https://synd.io/), where I study how organizations make decisions about pay.
 :::
 :::
 
-## Rigorous Human-Centered Research and a Builder Mentality
+## Human-Centered Researcher with a Builder Mentality
 
 :::: {.with-photo}
 ::: {}
-Humans often do things they ought not. Some people stay up too late; others believe that if they persist long enough, their romantic feelings will be reciprocated. I understand the world through our goals, what moves us to act on them, and the people who help us get there or stand in the way. Two fields gave me that view: the science of motivation and the science of close relationships.
+Humans often do things they ought not. Some people stay up too late; others believe that if they persist long enough, their romantic feelings will be reciprocated. I understand the world through the goals we set, what moves us to act on them, and the people who help us get there. Two fields gave me that view: the science of motivation and the science of close relationships.
 
-In my academic work, I study how people pursue and form romantic relationships, and how perturbations in that process may undergird problematic behavior, up to and including stalking and partner violence. I also study the ordinary struggles of self-regulation, from bedtimes to regret.
+In my academic work, I study how people pursue and form romantic relationships, and how disruptions in that process can give rise to harmful behavior, up to and including stalking and partner violence. I also study the ordinary struggles of self-regulation, from bedtimes to regret and everything in between.
 
-The same training shapes what I build. A product asks someone to do something new, so I want to know what they are trying to accomplish, what gets in the way, and who else is involved. At Hive Science I led the research platform behind the company's products. At Syndio I run research that helps define a category, and I help carry an idea from the message through to the product. A claim in a headline should trace back to a finding, and the finding to a method that can bear the weight.
+The same training shapes how I build products and get people excited about them. A product asks someone to do something new, so I want to know what they're trying to accomplish, how they think about it, what gets in the way, and who else is involved. What a research scientist adds is a way to answer those questions: turning a fuzzy problem into something we can measure, choosing a method that could prove us wrong, and getting to an answer in time for the decision it's meant to inform.
+
+At Hive Science, I led the research platform behind the company's products. At Syndio, I run research that helps define decision intelligence for pay, and I try to create systems and frameworks that keep our ideas coherent from the first message down to the smallest feature. A claim in a headline should trace back to a finding, and the finding to a method rigorous enough to test it.
 :::
 
 ```{=html}
-<a class="aside" href="../photography/places.html"><img src="../photos/places/streets-14.jpg" alt="Street crew working in a cloud of steam, in black and white" loading="lazy"></a>
+<a class="aside" href="../photography/streets.html"><img src="../photos/streets/streets-14.jpg" alt="Street crew working in a cloud of steam, in black and white" loading="lazy"></a>
 ```
 
 ::::
 
 ## Deep Methods, Diverse Tools, and Critical Praxis
 
-My home base is measurement: building scales, testing whether they hold up, and checking whether they predict what people do. From there my interests follow the questions.
+I'm a quantitative researcher, first and foremost: I build scales, test whether they hold up, run experiments, and check whether the results predict what people do. That said, my methods follow the questions that come out of deep, creative, and collaborative work. I never shy away from qualitative methods, and I find the insights from an interview that plumbs the depths of a research problem invaluable.
 
 ```{=html}
 <ul class="methods">
   <li><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M4 8H26V18H48V27H66V38H92V45H116"/><path class="b" d="M4 8H40V13H74V21H116"/></svg><strong>When does it happen?</strong>Survival analysis models the time until an event. I have used it to study how people decide to let go of a romantic pursuit.</li>
   <li><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M4 42Q20 10 38 26T74 22T116 10"/><path class="b" d="M4 48Q22 24 42 38T80 32T116 22"/></svg><strong>How does it unfold, and between whom?</strong>Longitudinal and dyadic models follow people over time and treat partners as part of one another’s context.</li>
   <li><svg viewBox="0 0 120 56" aria-hidden="true"><path class="c" d="M18 14L34 20M52 40L68 34M86 14L102 22"/><circle cx="18" cy="14" r="5"/><circle cx="52" cy="40" r="5"/><circle cx="86" cy="14" r="5"/><circle class="b" cx="34" cy="20" r="5"/><circle class="b" cx="68" cy="34" r="5"/><circle class="b" cx="102" cy="22" r="5"/></svg><strong>What caused it?</strong>Experiments when we can run them, and propensity score and case-control matching when we can’t.</li>
-  <li><svg viewBox="0 0 120 56" aria-hidden="true"><path class="c" d="M4 14H116M4 28H116M4 42H116"/><path class="w" d="M4 14H26M48 28H70M94 42H116"/></svg><strong>Will it hold up?</strong>Machine learning, both to predict behavior and to search for better measures, judged on people the model has never seen.</li>
+  <li><svg viewBox="0 0 120 56" aria-hidden="true"><path class="c" d="M60 8L32 28M32 28L18 48M32 28L46 48M88 28L102 48"/><path d="M60 8L88 28L74 48"/><circle cx="60" cy="8" r="5"/><circle class="b" cx="32" cy="28" r="5"/><circle cx="88" cy="28" r="5"/><circle class="b" cx="18" cy="48" r="5"/><circle class="b" cx="46" cy="48" r="5"/><circle cx="74" cy="48" r="5"/><circle class="b" cx="102" cy="48" r="5"/></svg><strong>Will it hold up?</strong>Machine learning, both to predict behavior and to search for better measures, judged on people the model has never seen.</li>
 </ul>
 ```
 
 :::: {.with-photo}
 ::: {}
-Methods also have a history. Correlation and regression, tools I use nearly every day, were developed by Francis Galton and Karl Pearson, who were also leading eugenicists. I taught this history in [Using Data for Justice](https://osf.io/x9wju/) because it is still with us. People decide what gets counted, who gets asked, which categories exist, and what happens to the outliers. Those are choices about power as much as about statistics.
+Methods are human creations, and they have a history of their own. Correlation and regression, tools I use nearly every day, were developed by Francis Galton and Karl Pearson, who were leading eugenicists. I taught this history in [Using Data for Justice](https://osf.io/x9wju/) because it's still with us today, and it shapes how I think about data-driven research and decision-making. People decide what gets counted, who gets asked, which categories exist, and what happens to the outliers. Those are choices about power as much as about statistics.
 
-So I try to take those choices seriously: measures that let participants describe themselves, open materials that others can check, and listening to the people a dataset describes, including survivors, before deciding what it says. The Jewish concept of *Tikkun Olam*, "world repair," is a guiding principle for all of it. Like Kurt Lewin, I believe psychology must solve problems.
+I try to take these choices seriously: creating measures that let participants describe themselves, keeping materials open for others to check, and listening to the people a dataset describes. The Jewish concept of *Tikkun Olam*, meaning "world repair," guides all of my methodological decisions and research practices. Like my academic forefather Kurt Lewin, I believe psychology must solve problems, and I strive to do behavioral science that does.
 :::
 
 ```{=html}
@@ -59,11 +61,11 @@ So I try to take those choices seriously: measures that let participants describ
 
 :::: {.with-photo .flip}
 ::: {}
-I bring the same view to AI. I use it in my work, and I'm generally skeptical of it, particularly when it is sold as a cure-all or released with few rules and little accountability. A model is made by people: they wrote the text it learned from, labeled the examples, chose what to optimize, and decided who bears the cost of its mistakes. All science, data, and technology are human work, including the parts that feel most neutral. So I ask of an AI system what I would ask of any measure: who made it, what does it leave out, for whom does it fail, and does it do what it claims?
+I bring this same view to AI and agentic tools. AI plays a fundamental role in how I work and build, but I'm generally skeptical of it, particularly when it's sold as a panacea or when folks suggest unleashing it on every problem with as few guardrails and as little accountability as possible. AI models are made of people and by people, who wrote the text the models learned from, labeled the examples, chose what to optimize, and decided who bears the cost of the mistakes. All science, data, and technology are human work, including the parts that feel most neutral. So I ask of an AI system what I would ask of any measure: who made it, what does it leave out, for whom does it fail, and does it do what it claims? Those questions are especially pressing now, given what these systems could do to the climate and the anti-regulatory mood of American politics.
 :::
 
 ```{=html}
-<a class="aside" href="../photography/places.html"><img src="../photos/places/timothyvalshtein-16-2.jpg" alt="Visitor reading in a white gallery" loading="lazy"></a>
+<a class="aside" href="../photography/sundries.html"><img src="../photos/sundries/highwire-web-optimized-12-2.jpg" alt="Ornate white-framed mirrors stacked outdoors, in black and white" loading="lazy"></a>
 ```
 
 ::::
@@ -72,24 +74,18 @@ I bring the same view to AI. I use it in my work, and I'm generally skeptical of
 
 :::: {.with-photo}
 ::: {}
-I think of teaching as a conversation: it needs engaging topics, shared goals, and room for people to learn with me, rather than from me. I lead teams the same way.
+I've led teams in both industry and academia, and I approach them in much the same way. At Hive Science, I led a cross-functional team of four to scale our product; at Yeshiva University, I directed a research lab with project teams of up to ten undergraduates. In both roles I worked alongside the people I managed, whether that meant rolling up my sleeves and cleaning the data myself, reviewing someone's code, or taking to the proverbial whiteboard with researchers of all skill levels to think through the implications of our work. I also care about process: clear ownership, shared and accessible tools, and well-documented decisions, so that good work and strong research habits can thrive.
 
-At Hive Science I led an interdisciplinary team of four. At Yeshiva I directed a research lab, with project teams of two to ten. I like to work alongside the people I manage, and I'm not afraid to roll up my sleeves, whether that means cleaning the data, reviewing the code, or rewriting the slide. I also care about process: clear ownership, shared tools, and decisions written down, so that good work doesn't depend on one person remembering how it was done.
+Leading also means bringing people along for the journey. Mentorship is core to how I work because, at the end of the day, all science is team science. I managed a national program, through the Association for Psychological Science Student Caucus, for undergraduates who lacked access to quality mentorship, and I have mentored students throughout my academic career. My approach is the same everywhere: get people curious, get them asking big questions, and give them the chance to start chipping away at the answers. It has led to several published papers and conference presentations with former students.
 
-Mentorship has been a constant. I managed a national mentorship program for undergraduates without access to quality mentorship, through the Association for Psychological Science Student Caucus, and one of my papers on long-distance couples began with a student I mentored at Harvard Extension School.
-
-In the classroom I have taught personality, social and forensic psychology, research methods, statistics, motivation, and close relationships. At Harvard I earned a Certificate of Teaching Excellence in each of four semesters.
+The classroom has always been an extension of this mentality. I've taught undergraduate through doctoral courses in social psychology, personality psychology, forensic psychology, human motivation, close relationships, research methods, and statistics. You can read more in my [teaching statement](../assets/TJValshtein-Teaching-Statement.pdf), but the short version is that when you center students and get them questioning the status quo, exciting things happen. At Harvard, I earned a Certificate of Teaching Excellence in each of four consecutive semesters, and at NYU, I was nominated for graduate student teacher of the year.
 :::
 
 ```{=html}
-<a class="aside" href="../photography/people.html"><img src="../photos/people/small-6.jpg" alt="Man in a black hat walking past a group sheltering under a white umbrella" loading="lazy"></a>
+<a class="aside" href="../photography/places.html"><img src="../photos/places/places-alt2.jpg" alt="Waterfall spilling into a turquoise forest pool" loading="lazy"></a>
 ```
 
 ::::
-
-## Get in Touch
-
-For questions about [research projects](https://osf.io/m4f7s/), or requests for manuscripts in preparation and other materials, [email me](mailto:valshteint@gmail.com).
 
 ## How I Got Here
 
@@ -110,12 +106,13 @@ For questions about [research projects](https://osf.io/m4f7s/), or requests for 
 
 :::: {.with-photo .flip}
 ::: {}
-It started with a teacher. At Temple University, Elliot Ratzman taught Jewish Studies with jokes, movies, and op-ed assignments, and showed us how history runs through the arguments people are having right now. I left with a BA in psychology, minors in Jewish Studies and Hebrew, and the idea that scholarship should be useful to someone.
+At Temple University, I made full use of a liberal arts education: on any given day I might be in a humanities class, working in a neuropsychiatry lab at the Hospital of the University of Pennsylvania, covering a basketball game for Yahoo Sports, or doing an odd job to make a few bucks. Elliot Ratzman taught Jewish Studies with jokes, movies, and op-ed assignments, and showed us how history runs through the arguments people are having right now. Marsha Weinraub showed me what goes on behind a one-way mirror and taught me how attachment and sleep are linked as children develop. And John DiCarlo demonstrated how to write a newsworthy story with journalistic integrity. I left with a BA in psychology, minors in Jewish Studies and Hebrew, and the idea that scholarship should be useful, ideally in more ways than one.
 
-At Wake Forest I worked with Dr. Catherine Seta on regret: how looking back, or imagining we will, changes what we do next. That question about goals took me to New York University, where I joined Dr. [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/) and Dr. [Gabriele Oettingen](https://www.psych.nyu.edu/oettingen/) in the Motivation Lab and Dr. [Pat Shrout](https://psych.nyu.edu/shrout/) in the Couples Lab. One lab studied how people pursue what they want. The other studied the people they do it with. Most of my work since has lived where the two meet, including its darker side, when someone keeps pursuing a person who has said no.
+I dove deeper into human behavior at Wake Forest, where I worked with Dr. Catherine Seta on regret: how looking back, or imagining we will, changes what we do next. That interest in what drives our next move took me to New York University, where I joined Dr. [Peter Gollwitzer](https://www.psych.nyu.edu/gollwitzer/) and Dr. [Gabriele Oettingen](https://www.psych.nyu.edu/oettingen/) in the Motivation Lab and Dr. [Pat Shrout](https://psych.nyu.edu/shrout/) in the Couples Lab. One lab studied how people pursue what they want. The other studied the people they do it with. Most of my work since has lived where the two meet, including its darker side, when someone keeps pursuing a person who has said no. Both labs gave me rigorous training in methods and statistics that I can bring to any question, not just the ones in my dissertation.
 
-I was a College Fellow at Harvard, where I taught Using Data for Justice and also worked with Dr. [Jill Hooley](https://psychology.fas.harvard.edu/people/jill-m-hooley), and then an Assistant Professor in the Stern College for Women at Yeshiva University. A summer at Facebook during graduate school had given me a first look at research inside a company. I moved to industry in 2024, first to build products at Hive Science and now to study how organizations make decisions about pay at Syndio.
+Next, I was a College Fellow at Harvard, where, among other things, I taught Using Data for Justice, got serious about innovative, critical pedagogy, and kept my research program active alongside Dr. [Jill Hooley](https://psychology.fas.harvard.edu/people/jill-m-hooley). My academic career culminated at Yeshiva University's Stern College for Women, where, as an Assistant Professor, I put everything I had learned into teaching the next generation of scholars about behavioral science and how to do it in earnest.
 
+A summer at Facebook during graduate school had given me a first look at research inside tech. I moved to industry in 2024, first to build products at Hive Science and now to study how organizations make decisions about pay at Syndio.
 :::
 
 ```{=html}
@@ -126,12 +123,16 @@ I was a College Fellow at Harvard, where I taught Using Data for Justice and als
 
 ## Outside of Work
 
-I live with my wife in Harlem. I also love to run marathons, catch the latest movie, dial in the perfect shot of espresso, try cooking a new recipe, and even sometimes shred on the slopes. I bleed Broadway blue and am a proud Temple Owl. I'm a freelance [photographer](../photography/index.qmd), too, and draw on experiences behind the lens to inform my research.
+When I'm not looking at the world through the lens of behavioral science, you'll likely find me in Harlem with my wife, watching the latest movie or dialing in the perfect shot of espresso. I also love cooking up a new recipe, running long distances, and spending the odd weekend or two on my snowboard. I bleed Broadway blue and am a proud Temple Owl. I'm a freelance [photographer](../photography/index.qmd), too, and draw on my experiences behind the lens to inform my research (and vice versa!).
 
 ```{=html}
 <div class="strip">
-  <a href="../photography/places.html"><img src="../photos/places/thumbs/streets-13.jpg" alt="Figure under a black umbrella on a wet city street" loading="lazy"></a>
+  <a href="../photography/sundries.html"><img src="../photos/sundries/thumbs/places-and-things-21.jpg" alt="Iced coffee topped with cream and mint" loading="lazy"></a>
+  <a href="../photography/streets.html"><img src="../photos/streets/thumbs/disposable.jpg" alt="Steel arches of an elevated train line over a New York avenue" loading="lazy"></a>
   <a href="../photography/sundries.html"><img src="../photos/sundries/thumbs/places-and-things-15.jpg" alt="Bowl of borscht with sour cream and herbs" loading="lazy"></a>
-  <a href="../photography/sports.html"><img src="../photos/sports/thumbs/sports-5.jpg" alt="Temple fans roaring in the student section" loading="lazy"></a>
 </div>
 ```
+
+## Get in Touch
+
+For questions about [research projects](https://osf.io/m4f7s/), or requests for manuscripts in preparation and other materials, [email me](mailto:valshteint@gmail.com).

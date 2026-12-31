@@ -111,7 +111,7 @@ end
 -- The last argument is the path back to the section folder, for pages in subfolders.
 local SECTIONS = {
   science = { { "about", "About", "about.html" }, { "works", "Selected Works", "selected-works.html" } },
-  photography = { { "overview", "Overview", "index.html" }, { "places", "Places", "places.html" }, { "people", "People", "people.html" },
+  photography = { { "overview", "Overview", "index.html" }, { "streets", "Streets", "streets.html" }, { "places", "Places", "places.html" }, { "people", "People", "people.html" },
     { "sports", "Sports", "sports.html" }, { "sundries", "Sundries", "sundries.html" } },
 }
 local function tabs(args)

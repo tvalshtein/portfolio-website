@@ -1,6 +1,6 @@
 ---
 title: "Short surveys that still predict behavior"
-description: "Survey design as a search problem. Build your own four-question survey and see how it does."
+description: "How to build a four-question survey that says who will act and why, worked through from start to finish."
 where: "Hive Science, 2024–2026"
 order: 1
 page-layout: full
@@ -10,99 +10,84 @@ page-layout: full
 
 Organizations often want to know two things about an audience: what are these people likely to do, and why? The usual way to find out is to ask them. But people who say they love an idea often never act on it, and a survey long enough to capture every reason is one that few people finish.
 
-At Hive Science I led the work on this problem. We built short measures of motivation, checked them against what people later did, and made the process repeatable for new topics. A good short survey has to do three jobs at once:
-
-- **Hang together.** The questions should work as one measure, so a score means something.
-- **Cover the whole idea.** Motivation has several parts, and each should survive the cutting.
-- **Predict behavior.** Scores should line up with what people go on to do. This one gets the most weight.
-
-The first job can crowd out the other two. The surest way to make questions agree is to ask the same thing several ways, which measures one corner of the idea very well.
+At Hive Science I led the work on this problem. We built short measures of motivation, checked them against what people later did, and made the process repeatable for new topics. This page follows one invented example through the same decisions.
 
 *Key details have been changed or left out to protect Hive Science's intellectual property.*
 
-## First, where do answers come from?
+## The problem
 
-Before cutting any questions, it helps to know why answers differ at all. Suppose many people answer the same questions about several topics. A variance decomposition splits the differences among their answers into sources. Point at a block to read it.
+A photography school signs up 1,000 new students. Three months later, about half have stopped coming. The school would like to know on day one who is likely to leave, and why, so it can help them early. It also teaches cooking and ceramics, and hopes to use the same approach there.
 
-```{=html}
-<div class="demo panel">
-  <div class="demo-main" style="margin-top:0">
-    <div aria-live="polite" id="vd-text" style="min-height:15rem"></div>
-    <div>
-      <p class="demo-key"><span><i style="background:#2b7083"></i>Holds across topics</span><span><i style="background:#8d7a62"></i>Depends on the topic</span><span><i style="background:#3a3f42"></i>Noise</span></p>
-      <svg id="vd-map" class="chart" viewBox="0 0 500 340" role="group" aria-label="Treemap of the sources of differences in survey answers"></svg>
-    </div>
-  </div>
-  <p class="fig-note">The percentages are invented to show the idea. They are not Hive Science’s results.</p>
-</div>
-```
+New students will answer only four questions. The school has written 12, covering three reasons people stay: **excitement** about the subject, the **time and means** to do it, and **follow-through**. Which four should it ask?
 
-This sets up everything that follows. The blue blocks are what a general measure can rely on. The tan blocks show how much a score will move with the topic. The gray block is what a good set of questions has to beat.
+A good answer does three jobs at once:
 
-## How this differs from the usual scale
+- **Hang together.** The questions agree with one another, so a score means something.
+- **Cover the whole idea.** All three reasons survive the cutting, so the school can learn why someone might leave.
+- **Predict behavior.** Students with higher scores are the ones who keep coming. This job gets the most weight.
 
-A traditional scale is judged mostly by its internal structure. That was my training, and it's how I built the [presumptuous romantic intentions scale](../gray-areas-of-romance.qmd). A measure that informs decisions has a second job.
+A traditional scale is judged mostly on the first job. That was my training, and it's how I built the [presumptuous romantic intentions scale](../gray-areas-of-romance.qmd). But the surest way to make questions agree is to ask the same thing several ways. For this school, that could mean four questions about excitement, which most new students already have. Asking for all three jobs changes the work:
 
 ```{=html}
 <table class="compare" data-quarto-disable-processing="true">
   <thead><tr><td></td><th scope="col">Usual scale development</th><th scope="col">This work</th></tr></thead>
   <tbody>
     <tr><th scope="row">Goal</th><td data-l="Usual">Measure one idea cleanly</td><td data-l="Here">Measure it well, cover all of it, and predict later behavior</td></tr>
-    <tr><th scope="row">Choosing questions</th><td data-l="Usual">Drop weak items one at a time, by judgment</td><td data-l="Here">Score whole sets of questions and let algorithms search for the best one</td></tr>
-    <tr><th scope="row">Coverage</th><td data-l="Usual">Often narrows as weak items are dropped</td><td data-l="Here">Protected during the search, so no part of the idea disappears</td></tr>
-    <tr><th scope="row">Structure</th><td data-l="Usual">Confirm the model you expected</td><td data-l="Here">Make several plausible models compete</td></tr>
-    <tr><th scope="row">Proof</th><td data-l="Usual">Good fit in a new sample</td><td data-l="Here">Good fit, plus better prediction than a simple benchmark, in data no step has touched</td></tr>
-    <tr><th scope="row">Generality</th><td data-l="Usual">Often one topic or population</td><td data-l="Here">Tested across very different products and decisions</td></tr>
+    <tr><th scope="row">Theory</th><td data-l="Usual">Confirm the model you expected</td><td data-l="Here">Make several plausible models compete</td></tr>
+    <tr><th scope="row">Choosing questions</th><td data-l="Usual">Drop weak ones one at a time, by judgment</td><td data-l="Here">Score whole sets, and let algorithms search for the best one</td></tr>
+    <tr><th scope="row">Proof</th><td data-l="Usual">Good fit in a new sample</td><td data-l="Here">Good fit, plus better prediction than a simple benchmark, among people no earlier step has seen</td></tr>
   </tbody>
 </table>
 ```
 
-## The pipeline
+That leaves four decisions, and each one sets up the next.
 
-```{=html}
-<ol class="steps">
-  <li><strong>Lock data away</strong>Set aside a holdout sample before looking at anything.</li>
-  <li><strong>Find the structure</strong>Work out how many distinct ideas the questions cover, using several methods that can disagree.</li>
-  <li><strong>Search</strong>Let algorithms look for short sets that hang together, cover the idea and predict well.</li>
-  <li><strong>Compare models</strong>Fit rival accounts of how the ideas relate, with cross-validation to catch overfitting.</li>
-  <li><strong>Test fairness</strong>Check that scores mean the same thing across contexts before comparing them.</li>
-  <li class="check"><strong>Open the holdout</strong>Grade the final measure once, against the benchmark.</li>
-</ol>
-```
+## 1. What does the survey need to pick up?
 
-### Why search?
-
-Picking 10 questions from 40 can be done in more than 800 million ways, and the best set isn't simply the 10 best questions, because good questions often repeat one another. Methods such as genetic algorithms and simulated annealing explore the options efficiently.
-
-A search this flexible will also find patterns in noise. So prediction is always scored on people the model hasn't seen, and I look for questions that keep being chosen when the method or the priorities change.
-
-### Why compare structures?
-
-Rival models can fit almost equally well and still disagree about which scores to report. I weigh fit alongside reliability, stability and what the scores are for.
+Before choosing questions, find out why answers differ at all. Suppose students answer the same questions about photography, cooking and ceramics. A variance decomposition splits the differences among their answers into sources. Point at a block to see what it means.
 
 ```{=html}
 <div class="demo panel">
-  <div class="trio">
-    <div><p class="fig-title">Correlated factors</p><svg id="m-corr" class="chart" viewBox="0 0 300 172" role="img" aria-label="Three related factors, A, B and C, each measured by three questions"></svg><p>Related ideas, with nothing above them. Report a score for each.</p></div>
-    <div><p class="fig-title">Higher-order</p><svg id="m-high" class="chart" viewBox="0 0 300 172" role="img" aria-label="One overall factor that works through factors A, B and C, each measured by three questions"></svg><p>One overall idea that works through its parts. Report the total, then the parts.</p></div>
-    <div><p class="fig-title">Bifactor</p><svg id="m-bi" class="chart" viewBox="0 0 300 172" role="img" aria-label="One overall factor linked directly to all nine questions, which also belong to factors A, B or C"></svg><p>Every question reflects the overall idea directly, plus its own part. Report the total, and a part only if it adds something.</p></div>
+  <div class="demo-main" style="margin-top:0">
+    <div aria-live="polite" id="vd-text" style="min-height:15rem"></div>
+    <div>
+      <p class="demo-key"><span><i style="background:#2b7083"></i>Holds across classes</span><span><i style="background:#8d7a62"></i>Depends on the class</span><span><i style="background:#3a3f42"></i>Noise</span></p>
+      <svg id="vd-map" class="chart" viewBox="0 0 500 340" role="group" aria-label="Treemap of the sources of differences in survey answers"></svg>
+    </div>
   </div>
-  <p class="fig-note">Ovals are the ideas being measured. Squares are survey questions.</p>
+  <p class="fig-note">The percentages are invented to show the idea. They are not Hive Science’s results.</p>
 </div>
 <script src="../../../assets/works/survey-figures.js" defer></script>
 ```
 
-## Try it: pick four questions
+The biggest blocks say what kind of instrument to build:
 
-**The problem.** A photography school signs up 1,000 new students. Three months later, about half have stopped coming. The school would like to know on day one who is likely to drop out, and why, so it can help them early. New students will answer only four questions, and the school has 12 to choose from.
+- **A lot of person** means motivation travels with people. One short, general survey can work for every class.
+- **A lot of person × class** means motivation depends on the match. The survey needs to be sensitive to how one person shifts from class to class: ask about the specific class, and score each class separately. A single general score would average that away.
+- **A lot of class** means some classes are simply more appealing. Compare students with others in the same class, or a popular class will look like a motivated student.
+- **A lot of person × question** means people have different mixes of reasons. Every reason needs its own question.
+- **A lot of question, or class × question,** is about the wording. Some statements are easier to agree with, so keep a mix. If a statement means something different in each class, reword it or cut it.
+- **A lot of noise** means answers are hard to repeat. Ask clearer questions, or more of them. This sets how short the survey can get.
 
-The 12 questions cover three reasons people might stay: **excitement** about photography, the **time and means** to do it, and **follow-through**. Students rate each statement from 1 (strongly disagree) to 5 (strongly agree), and the survey score is the sum of the four answers. Each survey is judged on three things:
+**For the school:** person is the largest block, so an overall score is worth having. Person × class comes next, so the questions should name photography wherever they can. And because students differ in their mix of reasons, no reason should be dropped just to make the survey tidier.
 
-- **Consistency: do the questions agree with one another?** If someone rates one highly, do they rate the others highly too? The score, called Cronbach's alpha, usually runs from 0 (unrelated) to 1 (interchangeable).
-- **Coverage: how many of the three topics does it touch?** A survey with four questions about excitement covers one.
-- **Prediction: does the score tell you what people will do?** Take one student who stayed and one who left. How often did the one who stayed have the higher score? Guessing would be right 50 times in 100.
+## 2. What is our theory of motivation?
 
-Start with the tidiest survey, then try to improve it.
+The decomposition shows that reasons matter. It doesn't say how they fit together, and different measurement models connote different theories of how motivation works. Perhaps there is one drive, and excitement, free time and follow-through are all signs of it. Then any four good questions would do, and one score says everything. Or perhaps they are separate forces that tend to travel together. Then a student can be thrilled about photography and still have no free evenings, and a single score would hide the reason that student leaves.
+
+So this decision isn't only about which questions are predictive or which are consistent. It's a claim about what motivation is. Rival models often fit almost equally well, so I weigh fit alongside theory, reliability, stability and what the scores are for.
+
+**For the school:** the three reasons are related but distinct. It will report one overall score, and treat each reason as a clue about what kind of help to offer. Four questions are too few to score each reason with confidence.
+
+## 3. Which questions make the cut?
+
+Now the search has something to aim for. The best survey isn't simply the four best questions, because good questions often repeat one another. Whole sets have to be judged together, on the same three jobs:
+
+- **Consistency.** Do people who rate one question highly rate the others highly too? The score, Cronbach's alpha, usually runs from 0 (unrelated) to 1 (interchangeable).
+- **Coverage.** How many of the three reasons does the set include?
+- **Prediction.** Take one student who stayed and one who left. How often did the one who stayed score higher? Guessing would be right 50 times in 100.
+
+Twelve questions make 495 possible surveys, few enough to check every one. Choosing 10 from 40 makes more than 800 million, which is why real projects need search methods such as genetic algorithms and simulated annealing. Start with the tidiest survey, then try to improve it.
 
 ```{=html}
 <div class="demo" id="demo">
@@ -118,12 +103,12 @@ Start with the tidiest survey, then try to improve it.
     <div>
       <div class="meters">
         <div class="stat">Consistency<b id="d-alpha">–</b><div class="meter"><i id="d-alpha-bar"></i></div><span>1 is a perfect match</span></div>
-        <div class="stat">Coverage<b id="d-cover">–</b><div class="pips" id="d-pips"></div><span>Topics touched</span></div>
+        <div class="stat">Coverage<b id="d-cover">–</b><div class="pips" id="d-pips"></div><span>Reasons covered</span></div>
         <div class="stat">Prediction<b id="d-auc">–</b><div class="meter"><i id="d-auc-bar"></i><u></u></div><span>The line is guessing</span></div>
       </div>
       <p class="fig-title">All 495 surveys you could build</p>
-      <p class="demo-key"><span><i style="background:var(--sand)"></i>One topic</span><span><i style="background:var(--edge)"></i>Two topics</span><span><i style="background:var(--lake)"></i>All three topics</span><span><i style="background:var(--ink)"></i>Yours</span></p>
-      <svg id="d-plot" class="chart" viewBox="0 0 520 340" role="img" aria-label="Scatter plot of all 495 possible four-question surveys. The three that cover a single topic are the most consistent, and the most consistent one predicts worst of all. Surveys that cover all three topics are less consistent and mostly predict better."></svg>
+      <p class="demo-key"><span><i style="background:var(--sand)"></i>One reason</span><span><i style="background:var(--edge)"></i>Two reasons</span><span><i style="background:var(--lake)"></i>All three reasons</span><span><i style="background:var(--ink)"></i>Yours</span></p>
+      <svg id="d-plot" class="chart" viewBox="0 0 520 340" role="img" aria-label="Scatter plot of all 495 possible four-question surveys. The three that cover a single reason are the most consistent, and the most consistent one predicts worst of all. Surveys that cover all three reasons are less consistent and mostly predict better."></svg>
       <p class="demo-tip" id="d-tip">Each dot is a different set of four questions. Point at one to read it, or click to load it.</p>
     </div>
   </div>
@@ -132,10 +117,32 @@ Start with the tidiest survey, then try to improve it.
 <script src="demo.js" defer></script>
 ```
 
-## What to notice
+**For the school:** the tidiest survey asks four questions about excitement and predicts worse than any other. The best predictor leaves excitement out, so it can't flag a student who has lost interest. The balanced survey covers all three reasons and gives up only a little prediction, so that's the one to take forward.
 
-- **The tidiest survey is a trap.** Four questions about excitement have a consistency of .91, and they predict worse than any other survey you could build.
-- **The balanced survey gives up tidiness for reach.** Its consistency drops to .71, but it covers all three topics and is right 84 times in 100 instead of 69. It can also hint at why someone might leave.
-- **Prediction alone isn't enough either.** The best predictor is right 88 times in 100, but it leaves out excitement. Those last few points are also the most likely to vanish with a new group of students.
+## 4. Does it hold up?
 
-The school, questions and students are invented, and the numbers were chosen to make the trade-off easy to see. You can read [the R script that generates them](../../../tools/simulate-demo-data.R).
+A search this flexible will also find patterns in noise, so the winner still has to prove itself in two ways.
+
+**With new people.** Some data should be locked away before the first decision and opened once, at the end. Here, that's another 1,000 students. The benchmark is the simplest thing the school could do: ask one question, "I am excited to learn photography."
+
+```{=html}
+<table class="compare" data-quarto-disable-processing="true">
+  <thead><tr><td></td><th scope="col">Students used to choose</th><th scope="col">New students</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">One question</th><td data-l="Used to choose">66 in 100</td><td data-l="New students">66 in 100</td></tr>
+    <tr><th scope="row">Tidiest survey</th><td data-l="Used to choose">69 in 100</td><td data-l="New students">69 in 100</td></tr>
+    <tr><th scope="row">Balanced survey</th><td data-l="Used to choose">84 in 100</td><td data-l="New students">81 in 100</td></tr>
+    <tr><th scope="row">Best predictor</th><td data-l="Used to choose">88 in 100</td><td data-l="New students">87 in 100</td></tr>
+  </tbody>
+</table>
+```
+
+The balanced survey slips a little, as a chosen winner usually does, and still beats the benchmark easily. The best predictor stays ahead, 87 to 81. That gap is the price of knowing something about all three reasons, and the school can now decide with open eyes whether it's worth paying.
+
+**In new places.** Before using the survey for cooking or ceramics, check that the same score means the same thing in each class. This is where the class × question block comes back: a question that shifts its meaning will make one class look more motivated than it is.
+
+## What the school ends up with
+
+The school has four questions that take less than a minute. The total says who may need attention. The answers suggest what kind: an easier way to get to class for one student, a practice partner for another. And because each decision was made in the open, the school can repeat the process for its next class instead of starting over.
+
+The school, questions and students are invented, and the numbers were chosen to make the trade-offs easy to see. You can read [the R script that generates them](../../../tools/simulate-demo-data.R).
